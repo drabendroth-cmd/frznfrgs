@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+
+<html lang="de"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BEHRINGER FLOW 8 — Ultimate Console</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#18191c">
+<link id="appFavicon" rel="icon" type="image/png" href="images/frznfrgs-logo.png">
+
+<style>
+  :root {
+    --bg-dark: #0b0c0e; --bar-bg: linear-gradient(180deg, #2a2d35, #181a1f);
+    --panel-bg: #15171c; --desk-bg: #111317;
+    --strip-bg: linear-gradient(180deg, #272a33, #1b1d24);
+    --strip-bus: linear-gradient(180deg, #2e2824, #1d1917);
+    --strip-main: linear-gradient(180deg, #3d2416, #21140d);
+    --border-col: #3a3f4d; --orange: #ff8c00; --amber: #ffb703;
+    --cyan: #38bdf8; --green: #22c55e; --yellow: #eab308; --red: #ef4444;
+    --text: #f4f4f5; --dim: #9ca3af; --fader-well: #0e1014;
+  }
+  body.theme-oled {
+    --bg-dark: #000; --bar-bg: #08080a; --panel-bg: #050507; --desk-bg: #000;
+    --strip-bg: linear-gradient(180deg, #111216, #07080a);
+    --strip-bus: linear-gradient(180deg, #17120e, #0a0806);
+    --strip-main: linear-gradient(180deg, #261409, #120904);
+    --border-col: #262933; --fader-well: #000;
+  }
+  body.theme-cubase {
+    --bg-dark: #1c1e22; --bar-bg: linear-gradient(180deg, #32363e, #23262c);
+    --panel-bg: #25282f; --desk-bg: #181a1e;
+    --strip-bg: linear-gradient(180deg, #2f333b, #23262c);
+    --strip-bus: linear-gradient(180deg, #38332e, #292521);
+    --strip-main: linear-gradient(180deg, #473222, #2e2016);
+    --border-col: #454a54; --orange: #f58220; --amber: #60a5fa; --cyan: #93c5fd; --fader-well: #141619;
+  }
+  body.theme-blue {
+    --bg-dark: #060b14; --bar-bg: linear-gradient(180deg, #162238, #0d1524);
+    --panel-bg: #0f1829; --desk-bg: #09101d;
+    --strip-bg: linear-gradient(180deg, #182640, #10192b);
+    --strip-bus: linear-gradient(180deg, #1b2c47, #111d30);
+    --strip-main: linear-gradient(180deg, #1e3a5f, #112238);
+    --border-col: #2a436e; --orange: #38bdf8; --amber: #7dd3fc; --fader-well: #070d17;
+  }
+  body.theme-analog {
+    --bg-dark: #161412; --bar-bg: linear-gradient(180deg, #332e2a, #211d1a);
+    --panel-bg: #24201d; --desk-bg: #1a1715;
+    --strip-bg: linear-gradient(180deg, #38332e, #26221e);
+    --strip-bus: linear-gradient(180deg, #422b26, #2b1b18);
+    --strip-main: linear-gradient(180deg, #5c2424, #381414);
+    --border-col: #574f48; --orange: #e11d48; --amber: #fbbf24; --cyan: #34d399; --fader-well: #141210;
+  }
+  body.theme-dusk {
+    --bg-dark: #475569; --bar-bg: linear-gradient(180deg, #64748b, #475569);
+    --panel-bg: #526175; --desk-bg: #3e4c5e;
+    --strip-bg: linear-gradient(180deg, #64748b, #475569);
+    --strip-bus: linear-gradient(180deg, #786c5e, #574e44);
+    --strip-main: linear-gradient(180deg, #85583f, #5c3c2b);
+    --border-col: #94a3b8; --orange: #fb923c; --amber: #fde047; --cyan: #7dd3fc;
+    --text: #f8fafc; --dim: #cbd5e1; --fader-well: #293545;
+  }
+  body.theme-light {
+    --bg-dark: #cbd5e1; --bar-bg: linear-gradient(180deg, #f8fafc, #e2e8f0);
+    --panel-bg: #f1f5f9; --desk-bg: #cbd5e1;
+    --strip-bg: linear-gradient(180deg, #ffffff, #e2e8f0);
+    --strip-bus: linear-gradient(180deg, #fef3c7, #fde68a);
+    --strip-main: linear-gradient(180deg, #ffedd5, #fed7aa);
+    --border-col: #94a3b8; --orange: #ea580c; --amber: #c2410c; --cyan: #0284c7;
+    --text: #0f172a; --dim: #475569; --fader-well: #cbd5e1;
+  }
+  body.theme-yamaha {
+    --bg-dark: #141619; --bar-bg: linear-gradient(180deg, #2b3038, #1c1f24);
+    --panel-bg: #1e2228; --desk-bg: #16181d;
+    --strip-bg: linear-gradient(180deg, #282c34, #1c1f25);
+    --strip-bus: linear-gradient(180deg, #232a36, #171c24);
+    --strip-main: linear-gradient(180deg, #421920, #240e12);
+    --border-col: #434b59; --orange: #0284c7; --amber: #38bdf8;
+    --cyan: #7dd3fc; --green: #22c55e; --yellow: #facc15; --red: #e11d48;
+    --text: #f1f5f9; --dim: #94a3b8; --fader-well: #101216;
+  }
+  body.theme-flow8 {
+    --bg-dark: #18191c; --bar-bg: linear-gradient(180deg, #24262b, #141518);
+    --panel-bg: #222429; --desk-bg: #7a7f87;
+    --strip-bg: linear-gradient(180deg, #1b1c20 0px, #1b1c20 132px, #b4b9c0 133px, #9ea4ac 100%);
+    --strip-bus: linear-gradient(180deg, #1b1c20 0px, #1b1c20 74px, #a3a9b2 75px, #8f959e 100%);
+    --strip-main: linear-gradient(180deg, #ffffff 0px, #ffffff 34px, #1a1b1f 35px, #111215 100%);
+    --border-col: #4b5058; --orange: #ffb703; --amber: #ffb703;
+    --cyan: #38bdf8; --green: #22c55e; --yellow: #ffb703; --red: #ef4444;
+    --text: #f8fafc; --dim: #cbd5e1; --fader-well: #23262c;
+  }
+  body.theme-flow8 #inSection .strip:nth-child(7) {
+    background: linear-gradient(180deg, #0b1e42 0px, #0b1e42 132px, #102a5c 133px, #0a1b3d 100%);
+    border-color: #2563eb;
+  }
+   body.theme-flow8 .db-scale { color: #cbd5e1; font-weight: 800; }
+
+  body.theme-flow8 .strip.main .db-scale,
+  body.theme-flow8 #inSection .strip:nth-child(7) .db-scale { color: #cbd5e1; }
+  body.theme-flow8 input[type=range].main-fader::-webkit-slider-thumb {
+    background-color: #e2e8f0;
+    background-image:
+      linear-gradient(0deg, transparent 43%, #1e293b 45%, #0f172a 50%, #1e293b 55%, transparent 57%),
+      linear-gradient(0deg, #cbd5e1 0%, #f8fafc 45%, #ffffff 55%, #94a3b8 100%);
+  }
+  body.theme-flow8 #inSection .strip:nth-child(7) input[type=range].main-fader::-webkit-slider-thumb {
+    background-image:
+      linear-gradient(0deg, transparent 43%, #2563eb 45%, #1d4ed8 50%, #2563eb 55%, transparent 57%),
+      linear-gradient(0deg, #cbd5e1 0%, #f8fafc 45%, #ffffff 55%, #94a3b8 100%);
+  }
+
+  body.theme-flow8 #inSection .strip:nth-child(7) input[type=range].main-fader::-webkit-slider-thumb {
+    background-image:
+      linear-gradient(0deg, transparent 43%, #2563eb 45%, #1d4ed8 50%, #2563eb 55%, transparent 57%),
+      linear-gradient(0deg, #cbd5e1 0%, #f8fafc 45%, #ffffff 55%, #94a3b8 100%);
+  }
+
+  /* === THEME 10: HAND-DRAWN SKETCH (SPASSPROJEKT) === */
+  body.theme-sketch {
+    --bg-dark: #f4f1ea;
+    --bar-bg: #ebe6d8;
+    --panel-bg: #fffdf7;
+    --desk-bg: #e2dccb;
+    --strip-bg: #ffffff;
+    --strip-bus: #faf7f0;
+    --strip-main: #fff9e6;
+    --border-col: #1e1e1e;
+    --orange: #ff7043;
+    --amber: #ffb300;
+    --cyan: #0288d1;
+    --green: #2e7d32;
+    --yellow: #fbc02d;
+    --red: #d32f2f;
+    --text: #1a1a1a;
+    --dim: #555555;
+    --fader-well: #e5e0d3;
+
+    background-image: radial-gradient(#c9c2b2 1.2px, transparent 1.2px) !important;
+    background-size: 18px 18px !important;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', cursive, sans-serif !important;
+  }
+
+  /* Kanalzüge (.strip) & Panels mit unregelmäßigen, schrägen Ecken */
+  body.theme-sketch .strip,
+  body.theme-sketch [class*="panel"],
+  body.theme-sketch [class*="bar"] {
+    border: 2.5px solid #1a1a1a !important;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px !important;
+    box-shadow: 4px 5px 0px #1a1a1a !important;
+    filter: url(#hand-drawn-filter);
+  }
+
+  /* Kanalzüge abwechselnd leicht schief stellen */
+  body.theme-sketch .strip:nth-child(even) {
+    border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px !important;
+    transform: rotate(0.45deg);
+  }
+  body.theme-sketch .strip:nth-child(odd) {
+    transform: rotate(-0.45deg);
+  }
+
+  /* dB-Skalen & Texte dunkel auf hellem Papier */
+  body.theme-sketch .db-scale {
+    color: #1a1a1a !important;
+    font-weight: 800;
+  }
+
+  /* Schaltflächen mit schrägen, geometrisch unbestimmten Kanten */
+  body.theme-sketch button {
+    background: #fffdf7 !important;
+    color: #1a1a1a !important;
+    border: 2px solid #1a1a1a !important;
+    clip-path: polygon(2% 4%, 98% 0%, 100% 95%, 1% 100%);
+    border-radius: 12px 4px 16px 5px / 5px 15px 4px 14px !important;
+    box-shadow: 2px 3px 0px #1a1a1a !important;
+    transform: rotate(-1.1deg);
+  }
+
+  body.theme-sketch button:nth-child(even) {
+    clip-path: polygon(0% 1%, 99% 5%, 97% 99%, 3% 94%);
+    transform: rotate(1.2deg);
+  }
+
+  body.theme-sketch button:nth-child(3n) {
+    clip-path: polygon(3% 0%, 96% 3%, 99% 96%, 0% 98%);
+    transform: rotate(-0.5deg);
+  }
+
+  /* Gedrückte / Aktive Buttons */
+  body.theme-sketch button.active,
+  body.theme-sketch button:active {
+    background: #ffeb3b !important;
+    transform: translate(2px, 2px) rotate(0deg) !important;
+    box-shadow: none !important;
+  }
+
+  /* 3D-Fader-Kappen (.main-fader) wie handgeschnitzte Blöcke */
+  body.theme-sketch input[type=range].main-fader::-webkit-slider-thumb {
+    border-radius: 30% 70% 60% 40% / 50% 35% 65% 50% !important;
+    border: 2.5px solid #1a1a1a !important;
+    background-color: #ff7043 !important;
+    background-image: linear-gradient(0deg, transparent 43%, #1a1a1a 45%, #1a1a1a 55%, transparent 57%) !important;
+    box-shadow: 2px 2px 0px #1a1a1a !important;
+  }
+
+/* === BLOCK 1 ENDE === */
+
+
+
+
+
+/* === BLOCK 2 START: LAYOUT, HEADER, RACK, TELEPROMPTER & HANDAUFLAGE CSS === */
+  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; padding: 0; color: var(--text); font-family: system-ui, sans-serif; font-size: 11px; overflow: hidden; }
+  body {
+    display: flex; flex-direction: column; padding: 8px; gap: 7px;
+    background-color: var(--bg-dark);
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0),
+      radial-gradient(rgba(0, 0, 0, 0.45) 1.2px, transparent 0),
+      linear-gradient(135deg, rgba(255,255,255,0.02) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.02) 75%, transparent 75%, transparent);
+    background-size: 6px 6px, 5px 5px, 12px 12px;
+    background-position: 0 0, 2px 3px, 0 0;
+  }
+  .header-bar { background: var(--bar-bg); border: 1px solid var(--border-col); border-top: 3px solid var(--orange); border-radius: 6px; padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; flex-wrap: wrap; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .brand-title-wrap { position: relative; display: inline-flex; align-items: center; margin-right: 6px; }
+  .sig-overlay {
+    position: absolute; right: -8px; bottom: -9px;
+    font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", "Comic Sans MS", cursive;
+    font-style: italic; font-size: 15px; font-weight: 400;
+    color: var(--amber); text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+    transform: rotate(-7deg); pointer-events: none; white-space: nowrap; z-index: 5;
+  }
+  .badge { background: var(--orange); color: #fff; font-weight: 900; padding: 3px 8px; border-radius: 3px; font-size: 12px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red); margin-right: 4px; }
+  .dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .midi-box { display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,0.28); padding: 3px 7px; border-radius: 4px; border: 1px solid var(--border-col); }
+  select, button { background: rgba(15, 18, 24, 0.88); color: #f4f4f5; border: 1px solid #454a57; border-radius: 4px; padding: 4px 8px; font-size: 11px; cursor: pointer; }
+  select:hover, button:hover { border-color: var(--orange); }
+  .btn-accent { border-color: var(--orange); color: var(--amber); font-weight: 700; }
+  .btn-accent.active { background: var(--orange); color: #000; }
+  .btn-save { border-color: var(--green); color: #86efac; font-weight: 700; }
+  .btn-send { border-color: var(--cyan); color: #7dd3fc; font-weight: 700; }
+  .scene-bar { background: var(--panel-bg); border: 1px solid var(--border-col); border-radius: 6px; padding: 5px 12px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; flex-wrap: wrap; gap: 8px; }
+  .scene-bar.hidden { display: none; }
+  .scene-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .scene-tag { color: var(--cyan); font-weight: 800; font-size: 10px; }
+  .rack-drawer { background: var(--panel-bg); border: 1px solid var(--border-col); border-radius: 6px; padding: 8px 12px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; flex-shrink: 0; }
+  .rack-drawer.hidden { display: none; }
+  .rack-title { font-size: 10px; font-weight: 800; color: var(--orange); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .fx-line { display: flex; gap: 6px; align-items: center; margin-bottom: 5px; flex-wrap: wrap; }
+  .fx-tag { background: #0d0e11; color: #ffb703; font-weight: 800; padding: 2px 6px; border-radius: 3px; border: 1px solid #333; }
+  .tap-btn { border-color: var(--amber); color: var(--amber); font-weight: 800; }
+  .tap-btn.flash { background: var(--amber); color: #000; }
+  .snap-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .snap-btn { padding: 5px 2px; font-weight: 700; font-size: 10px; }
+  .snap-btn.active { background: var(--orange); color: #000; border-color: #fff; }
+  .snap-btn.reset { border-color: var(--red); color: #fca5a5; }
+  .lyrics-drawer { background: var(--panel-bg); border: 1px solid var(--cyan); border-radius: 6px; padding: 6px 12px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+  .lyrics-drawer.hidden { display: none; }
+  .lyrics-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .lyrics-view {
+    height: clamp(135px, calc(32vh - 110px), 230px);
+    overflow-y: auto; background: #090b0e; border: 1px solid #2b303c; border-radius: 5px;
+    padding: 10px 14px; font-size: 15px; line-height: 1.55; font-weight: 600; color: #f8fafc;
+    white-space: pre-wrap; user-select: text; scroll-behavior: auto; transition: height 0.15s ease;
+  }
+  .lyrics-edit {
+    height: clamp(135px, calc(32vh - 110px), 230px);
+    width: 100%; background: #090b0e; color: #f8fafc; border: 1px solid var(--amber);
+    border-radius: 5px; padding: 8px 12px; font-family: inherit; font-size: 13px; resize: none; user-select: text; transition: height 0.15s ease;
+  }
+  #rackDrawer.hidden ~ .lyrics-drawer .lyrics-view,
+  #rackDrawer.hidden ~ .lyrics-drawer .lyrics-edit {
+    height: clamp(210px, calc(42vh - 100px), 320px);
+  }
+  .lyrics-edit.hidden, .lyrics-view.hidden { display: none; }
+  .arm-rest {
+    width: 100%;
+    height: clamp(10px, calc(35vh - 260px), 130px);
+    flex-shrink: 0;
+    border-radius: 6px;
+    border: 1px solid #1f222a;
+    border-top: 2px solid rgba(255, 255, 255, 0.14);
+    background-color: #111216;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0),
+      radial-gradient(rgba(0, 0, 0, 0.75) 1.5px, transparent 0),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 22%, rgba(0, 0, 0, 0.45) 100%);
+    background-size: 6px 6px, 5px 5px, 100% 100%;
+    background-position: 0 0, 3px 3px, 0 0;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.08), inset 0 -4px 8px rgba(0, 0, 0, 0.85);
+    position: relative;
+    transition: height 0.15s ease;
+  }
+  .lyrics-drawer:not(.hidden) ~ .arm-rest {
+    height: 10px;
+  }
+    .arm-rest { cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .arm-rest-hint { font-size: 9px; font-weight: 800; letter-spacing: 1px; color: rgba(255,255,255,0.28); text-transform: uppercase; pointer-events: none; }
+  .service-drawer {
+    background: #0c0e12; border: 1px solid var(--orange); border-radius: 6px;
+    padding: 7px 12px; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; flex-shrink: 0;
+    box-shadow: inset 0 3px 10px rgba(0,0,0,0.85);
+  }
+  .service-drawer.hidden { display: none; }
+  .service-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .shortcut-hint { font-size: 10px; color: var(--dim); font-family: monospace; background: rgba(255,255,255,0.04); padding: 3px 7px; border-radius: 4px; border: 1px solid #262a34; }
+
+  .lyrics-drawer.maximized {
+    position: fixed; inset: 0; z-index: 95; height: 100vh; max-height: 100vh;
+    border-radius: 0; border: none; padding: 12px 18px 0 18px;
+    background: linear-gradient(180deg, rgba(7, 9, 13, 0.96) 0%, rgba(7, 9, 13, 0.88) 52%, rgba(7, 9, 13, 0.25) 82%, rgba(7, 9, 13, 0.0) 100%);
+    pointer-events: none;
+  }
+  .lyrics-drawer.maximized .lyrics-bar {
+    pointer-events: auto;
+    background: rgba(12, 14, 18, 0.94);
+    padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-col);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.75);
+  }
+  .lyrics-drawer.maximized .lyrics-view {
+    flex: 1; height: calc(100vh - 64px); max-height: none;
+    background: transparent; border: none;
+    padding-bottom: 42vh;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0,0,0,0.45) 80%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0,0,0,0.45) 80%, transparent 100%);
+  }
+  .lyrics-drawer.maximized .lyrics-edit {
+    flex: 1; height: calc(100vh - 76px); max-height: none;
+    pointer-events: auto;
+  }
+
+
+/* === BLOCK 2 ENDE === */
+
+
+
+
+
+
+
+
+/* === BLOCK 3a START: KANALZÜGE, STYLES & METALL-REGLER === */
+  .mixer-desk {
+    flex: 1; min-height: 0; display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden;
+    border: 2px solid var(--border-col); border-radius: 8px; padding: 6px;
+    scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+    background-color: var(--desk-bg);
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(0,0,0,0.18) 2px, transparent 2px, transparent 4px),
+      radial-gradient(circle at 50% 0%, rgba(255,255,255,0.06), transparent 75%);
+    box-shadow: inset 0 2px 12px rgba(0,0,0,0.75);
+  }
+  .desk-section { display: flex; gap: 4px; height: 100%; }
+  .desk-divider { width: 3px; background: linear-gradient(180deg, transparent, var(--orange), transparent); border-radius: 2px; flex-shrink: 0; }
+  .strip { flex: 1; min-width: 82px; max-width: 108px; height: 100%; background: var(--strip-bg); border: 1px solid var(--border-col); border-radius: 6px; padding: 5px 4px; display: flex; flex-direction: column; align-items: center; scroll-snap-align: start; transition: opacity 0.15s; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+  .strip.bus { background: var(--strip-bus); }
+  .strip.main { background: var(--strip-main); border-color: var(--orange); border-width: 2px; }
+  .strip.is-hidden { opacity: 0.38; filter: grayscale(85%); }
+
+  body.layout-broadcast .strip { border-radius: 16px; min-width: 96px; max-width: 120px; padding: 8px 6px; }
+  body.layout-broadcast .scribble, body.layout-broadcast .ctrl-box, body.layout-broadcast button, body.layout-broadcast .fader-stage { border-radius: 10px; }
+  body.layout-broadcast input[type=range].main-fader::-webkit-slider-thumb { border-radius: 10px; height: 28px; }
+  body.layout-broadcast .fx-mini-grid { display: none; }
+  body.layout-compact .strip { min-width: 72px; max-width: 88px; padding: 4px 3px; }
+  body.layout-compact .fx-mini-grid, body.layout-compact .ctrl-gain, body.layout-compact .ctrl-pan { display: none; }
+  body.layout-touch .strip { min-width: 124px; max-width: 148px; padding: 7px; }
+  body.layout-touch .hw-sw, body.layout-touch .pop-btn { padding: 6px 4px; font-size: 11px; }
+  body.layout-touch input[type=range].knob-slider { height: 10px; }
+  body.layout-touch input[type=range].knob-slider::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -5px; }
+  body.layout-touch input[type=range].main-fader { width: 44px; touch-action: none; }
+  body.layout-touch input[type=range].main-fader::-webkit-slider-thumb { width: 42px; height: 32px; margin-left: -17px; }
+  body.layout-touch .rack-drawer { grid-template-columns: 1fr; max-height: 36vh; overflow-y: auto; }
+
+  .scribble { width: 100%; flex-shrink: 0; background: #0c141d; border: 1px solid #284b63; border-radius: 4px; padding: 3px 3px; text-align: center; margin-top: 4px; margin-bottom: 0; cursor: text; box-shadow: inset 0 1px 4px rgba(0,0,0,0.6); }
+  .strip.bus .scribble { background: #18120c; border-color: #6b4423; }
+  .scribble-ch { font-size: 8.5px; color: #94a3b8; font-weight: 700; line-height: 1.1; }
+  .scribble-name { font-size: 10.5px; font-weight: 800; color: #38bdf8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+  .strip.bus .scribble-name { color: #ffb703; }
+  .strip.main .scribble-name { color: #ff8c00; }
+
+  .ctrl-box { width: 100%; flex-shrink: 0; background: rgba(0,0,0,0.26); border: 1px solid var(--border-col); border-radius: 4px; padding: 3px 4px; margin-bottom: 4px; }
+  .ctrl-top { display: flex; justify-content: space-between; font-size: 8.5px; color: var(--dim); margin-bottom: 3px; font-weight: 700; }
+  .ctrl-top span:last-child { color: var(--text); font-family: monospace; }
+  .pan-reset-lbl { cursor: pointer; text-decoration: underline dotted; }
+  .pan-reset-lbl:hover { color: var(--cyan); }
+
+  input[type=range].knob-slider {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
+    background: linear-gradient(180deg, #050608 0%, #161920 100%);
+    border-radius: 3px; border: 1px solid #2d323e;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.06);
+    cursor: pointer; outline: none;
+  }
+  input[type=range].knob-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, var(--orange) 0%, var(--orange) 36%, transparent 42%), conic-gradient(from 45deg, #cbd5e1, #475569, #f8fafc, #334155, #cbd5e1);
+    border: 1px solid #0f172a; box-shadow: 0 2px 4px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.85);
+    transition: transform 0.08s ease;
+  }
+  input[type=range].knob-slider.pan::-webkit-slider-thumb {
+    background: radial-gradient(circle at 50% 50%, var(--cyan) 0%, var(--cyan) 36%, transparent 42%), conic-gradient(from 45deg, #cbd5e1, #475569, #f8fafc, #334155, #cbd5e1);
+  }
+  input[type=range].knob-slider.fx::-webkit-slider-thumb {
+    background: radial-gradient(circle at 50% 50%, #c084fc 0%, #a855f7 36%, transparent 42%), conic-gradient(from 45deg, #cbd5e1, #475569, #f8fafc, #334155, #cbd5e1);
+  }
+  input[type=range].knob-slider:active::-webkit-slider-thumb { transform: scale(1.12); }
+
+  .fx-mini-grid, .pop-row { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 100%; flex-shrink: 0; margin-bottom: 4px; }
+  .pop-btn { padding: 3px 2px; font-size: 9px; font-weight: 800; }
+  .pop-btn:hover { background: var(--orange); color: #000; }
+  .btn-row { display: flex; gap: 3px; width: 100%; flex-shrink: 0; margin-bottom: 4px; }
+  .hw-sw { flex: 1; padding: 3px 0; font-size: 9px; font-weight: 800; color: #9ca3af; }
+  .hw-sw.p48.active { background: #dc2626; color: #fff; border-color: #fca5a5; }
+  .hw-sw.vis.active { background: #15803d; color: #fff; border-color: #86efac; }
+  .hw-sw.solo.active { background: var(--yellow); color: #000; border-color: #fff; }
+  .hw-sw.mute.active { background: var(--red); color: #fff; border-color: #fca5a5; }
+/* === BLOCK 3a ENDE === */
+
+
+
+
+
+/* === BLOCK 3b START: STUDIO-FADER & MODALS === */
+  .fader-stage {
+    flex: 1; min-height: 60px; width: 100%; background: var(--fader-well);
+    border: 1px solid rgba(0,0,0,0.65); box-shadow: inset 0 3px 8px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.06);
+    border-radius: 5px; padding: 6px 8px; display: flex; align-items: stretch; justify-content: center; gap: 10px; margin-top: 2px; position: relative;
+  }
+  .db-scale { position: relative; width: 22px; font-size: 8px; color: var(--dim); font-family: monospace; text-align: right; margin: 11px 0; }
+  .db-scale span { position: absolute; right: 0; transform: translateY(-50%); line-height: 1; }
+  .fader-track-wrap { display: flex; align-items: center; justify-content: center; height: 100%; }
+
+  input[type=range].main-fader {
+    -webkit-appearance: none; writing-mode: vertical-lr; direction: rtl;
+    width: 30px; height: 100%; background: transparent; cursor: pointer; outline: none;
+  }
+  input[type=range].main-fader::-webkit-slider-runnable-track {
+    width: 8px; background: linear-gradient(90deg, #020304 0%, #11151c 50%, #020304 100%);
+    border-radius: 4px; border: 1px solid #2b2f3a;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.95);
+  }
+  input[type=range].main-fader::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 30px; height: 22px; margin-left: -12px;
+    border-radius: 3px; border: 1px solid #090b0f;
+    background-color: #334155;
+    background-image:
+      linear-gradient(0deg, transparent 43%, #38bdf8 45%, #ffffff 50%, #38bdf8 55%, transparent 57%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.4) 0px, rgba(0,0,0,0.4) 1px, transparent 1px, transparent 3px),
+      linear-gradient(0deg, #64748b 0%, #334155 15%, #0f172a 48%, #1e293b 52%, #475569 85%, #94a3b8 100%);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -1px 0 rgba(255,255,255,0.25);
+  }
+  input[type=range].main-fader:hover::-webkit-slider-thumb { filter: brightness(1.12); }
+
+  .strip.main input[type=range].main-fader::-webkit-slider-thumb {
+    background-color: #ea580c;
+    background-image:
+      linear-gradient(0deg, transparent 43%, #ffffff 45%, #fef08a 50%, #ffffff 55%, transparent 57%),
+      repeating-linear-gradient(0deg, rgba(67,20,7,0.4) 0px, rgba(67,20,7,0.4) 1px, transparent 1px, transparent 3px),
+      linear-gradient(0deg, #fb923c 0%, #c2410c 15%, #7c2d12 48%, #9a3412 52%, #ea580c 85%, #fed7aa 100%);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.75);
+  }
+
+  .db-readout { width: 100%; flex-shrink: 0; text-align: center; font-family: monospace; font-size: 9.5px; font-weight: 800; color: var(--amber); background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.06); border-radius: 3px; padding: 2px 0; margin-top: 4px; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 100; justify-content: center; align-items: center; }
+  .modal.open { display: flex; }
+    .modal-card { background: #1e2028; color: #f4f4f5; border: 2px solid var(--orange); border-radius: 8px; padding: 16px; width: fit-content; min-width: 480px; max-width: 95vw; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #383c4a; padding-bottom: 8px; margin-bottom: 12px; }
+  .modal-head h3 { margin: 0; color: var(--orange); font-size: 14px; }
+  .eq-row { display: flex; justify-content: space-around; align-items: center; gap: 8px; padding: 10px 0; }
+  .eq-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .eq-col label { font-size: 10px; color: #9ca3af; font-weight: 800; }
+  .eq-col span { font-family: monospace; font-size: 10px; color: #ffb703; }
+</style>
+</head>
+<!-- === BLOCK 3b ENDE === -->
+
+
+
+
+
+
+<!-- === BLOCK 4a START: HEADER, SZENEN & FX-RACK === -->
+<body>
+<div class="header-bar">
+  <div class="brand">
+    <div class="brand-title-wrap" id="brandTitleBtn" style="cursor:pointer;" title="Klicken für System- &amp; Tech-Specs">
+      <span class="badge">BEHRINGER</span>
+      <strong style="font-size:14px; margin-left:7px;">FLOW 8 CONSOLE</strong>
+            <span class="sig-overlay" style="font-size: 10px; letter-spacing: 0.2px;">by FRZNFRGS</span>
+
+    </div>
+
+    <button id="toggleRackBtn" class="btn-accent active">FX &amp; SNAPS</button>
+    <button id="toggleSceneBtn" class="btn-accent active">SZENEN</button>
+    <button id="toggleLyricsBtn" class="btn-accent">SONGTEXT</button>
+    <button id="liveLockBtn" class="btn-accent" title="Bühnen-Sperre: Schützt vor versehentlichem Löschen, Überschreiben und Umbenennen">🔓 LOCK</button>
+    <button id="toggleServiceBtn" class="btn-accent" title="Handauflage hochklappen: Themes, Styles, Backup &amp; Shortcuts">▲ SETUP</button>
+    <button id="fullscreenBtn" class="btn-accent" title="Vollbildmodus ein-/ausschalten (ideal für Laptops &amp; Tablets)">⛶ VOLLBILD</button>
+    
+  </div>
+  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+    <div class="midi-box"><span id="dotIn" class="dot"></span><span style="font-weight:700; font-size:10px;">IN:</span><select id="midiIn" style="max-width:130px;"><option>— Aus —</option></select></div>
+    <div class="midi-box"><span id="dotOut" class="dot ok"></span><span style="font-weight:700; font-size:10px;">OUT:</span><select id="midiOut" style="max-width:130px;"><option>— Aus —</option></select></div>
+  </div>
+</div>
+
+<div class="scene-bar" id="sceneBar">
+  <div class="scene-group">
+    <span class="scene-tag">SZENEN:</span>
+    <select id="sceneSelect" style="min-width:170px;"><option>— Keine Szene gespeichert —</option></select>
+    <button id="loadSceneBtn" class="btn-send">LADEN &amp; SENDEN</button>
+    <button id="saveSceneBtn" class="btn-save">NEU SPEICHERN</button>
+    <button id="overwriteSceneBtn">ÜBERSCHREIBEN</button>
+    <button id="delSceneBtn" style="color:#fca5a5;">LÖSCHEN</button>
+  </div>
+  <div class="scene-group">
+    <button id="clearSoloBtn" class="hw-sw solo" style="padding:4px 9px;" title="Alle aktiven Solo-Kanäle ausschalten">CLEAR SOLO</button>
+    <button id="muteInputsBtn" class="hw-sw mute" style="padding:4px 9px; white-space:nowrap; line-height:normal; flex:0 0 auto;" title="CH 1–6 stummschalten (USB/BT Musik läuft weiter)">MUTE INPUTS</button>
+    <button id="syncAllBtn" class="btn-accent">ALLE WERTE SENDEN</button>
+  </div>
+</div>
+
+<div class="rack-drawer" id="rackDrawer">
+  <div>
+    <div class="rack-title"><span>FX ENGINES (CH 14 / 15 — 4x PARAMETER)</span></div>
+    <div class="fx-line">
+      <button id="fxMuteBtn" class="hw-sw mute" style="flex:0 0 92px; width:92px; padding:3px 4px; text-align:center;">FX MUTE</button>
+      <span class="fx-tag" style="width:38px; text-align:center; white-space:nowrap; flex-shrink:0;">FX 1</span>
+      <select id="fx1Sel" style="width:135px;"></select>
+      <span id="fx1P1Lbl" style="width:48px; display:inline-block; white-space:nowrap;">Decay:</span>
+      <input type="range" id="fx1P1" class="knob-slider fx" style="width:62px;" min="0" max="127" value="64">
+      <span id="fx1P1Txt" style="width:30px; font-family:monospace;">50%</span>
+      <span id="fx1P2Lbl" style="width:52px; display:inline-block; white-space:nowrap; margin-left:4px;">Pre-Dly:</span>
+      <input type="range" id="fx1P2" class="knob-slider fx" style="width:62px;" min="0" max="127" value="64">
+      <span id="fx1P2Txt" style="width:30px; font-family:monospace;">50%</span>
+      <select id="fxUserPresetSel" style="padding:2px 5px; font-size:10px; min-width:120px; margin-left:4px;" title="Eigene gespeicherte FX-Kombination laden"><option value="">— Eigene FX-Presets —</option></select>
+    </div>
+    <div class="fx-line" style="margin-bottom:0;">
+      <button id="tapBtn" class="tap-btn" style="flex:0 0 92px; width:92px; padding:3px 4px; text-align:center;">TAP: 120 BPM</button>
+      <span class="fx-tag" style="width:38px; text-align:center; white-space:nowrap; flex-shrink:0;">FX 2</span>
+      <select id="fx2Sel" style="width:135px;"></select>
+      <span id="fx2P1Lbl" style="width:48px; display:inline-block; white-space:nowrap;">Time:</span>
+      <input type="range" id="fx2P1" class="knob-slider fx" style="width:62px;" min="0" max="127" value="64">
+      <span id="fx2P1Txt" style="width:30px; font-family:monospace;">50%</span>
+      <span id="fx2P2Lbl" style="width:52px; display:inline-block; white-space:nowrap; margin-left:4px;">Feedbk:</span>
+      <input type="range" id="fx2P2" class="knob-slider fx" style="width:62px;" min="0" max="127" value="64">
+      <span id="fx2P2Txt" style="width:30px; font-family:monospace;">50%</span>
+      <div style="display:inline-flex; gap:4px; margin-left:4px;">
+        <button id="saveFxPresetBtn" class="btn-save" style="padding:3px 8px; font-size:10px;" title="Aktuelle FX 1 &amp; FX 2 Einstellungen speichern">SAVE FX</button>
+        <button id="delFxPresetBtn" style="padding:3px 8px; font-size:10px; color:#fca5a5;" title="Ausgewähltes FX-Preset löschen">DEL</button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="rack-title"><span>QUICK SNAPSHOTS</span><span style="color:var(--dim);font-size:9px;">Klick auf PAN = Center (C)</span></div>
+    <div class="snap-grid" id="snapGrid"></div>
+  </div>
+</div>
+<!-- === BLOCK 4a ENDE === -->
+
+
+
+
+
+<!-- === BLOCK 4b START: SETLIST, MIXER-DESK, HANDAUFLAGE & MODAL === -->
+<div class="lyrics-drawer hidden" id="lyricsDrawer">
+  <div class="lyrics-bar">
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+      <span style="color:var(--cyan); font-weight:800; font-size:10px;">SETLIST:</span>
+      <select id="lyrSongSel" style="padding:2px 6px; font-size:10px; min-width:140px;" title="Song auswählen"><option value="Demo Song">Demo Song (120 BPM)</option></select>
+      <button id="lyrNewBtn" class="btn-save" style="padding:2px 6px; font-size:10px;" title="Neuen Song anlegen">+ NEU</button>
+      <button id="lyrDelBtn" style="padding:2px 6px; font-size:10px; color:#fca5a5;" title="Aktuellen Song löschen">DEL</button>
+      <select id="lyrPreRollSel" style="padding:2px 5px; font-size:10px;" title="Vorlaufzeit (Takte Einzähler) für diesen Song">
+        <option value="0">Vorlauf: Aus</option>
+        <option value="1">Vorlauf: 1 Takt</option>
+        <option value="2" selected="">Vorlauf: 2 Takte</option>
+        <option value="4">Vorlauf: 4 Takte</option>
+        <option value="8">Vorlauf: 8 Takte</option>
+      </select>
+      <select id="lyrSceneLinkSel" style="padding:2px 5px; font-size:10px; max-width:130px;" title="Mixer-Szene automatisch mit diesem Song laden"><option value="">Szene: Keine</option></select>
+      <div id="lyrLeds" style="display:inline-flex; gap:4px; align-items:center; background:#090b0e; padding:3px 6px; border-radius:4px; border:1px solid #2b303c;">
+        <span class="lyr-led" style="width:10px; height:10px; border-radius:50%; background:#1e293b; display:inline-block;"></span>
+        <span class="lyr-led" style="width:10px; height:10px; border-radius:50%; background:#1e293b; display:inline-block;"></span>
+        <span class="lyr-led" style="width:10px; height:10px; border-radius:50%; background:#1e293b; display:inline-block;"></span>
+        <span class="lyr-led" style="width:10px; height:10px; border-radius:50%; background:#1e293b; display:inline-block;"></span>
+      </div>
+      <button id="lyrPlayBtn" class="btn-save" style="padding:3px 10px;">▶ PLAY</button>
+      <button id="lyrStopBtn" style="border-color:var(--red); color:#fca5a5; padding:3px 10px;" title="Scrollen stoppen &amp; zum Textanfang (TOP) zurückspringen">■ STOP (TOP)</button>
+      <span id="lyrBpmBadge" style="font-family: monospace; color: var(--amber); font-weight: 700; cursor: pointer;" title="Klicken zum direkten Eingeben der Song-BPM">120 BPM</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+      <span style="color:var(--dim); font-size:10px;">Faktor:</span>
+      <input type="range" id="lyrSpeedMult" class="knob-slider pan" style="width:65px;" min="0.3" max="2.5" step="0.1" value="1.0">
+      <span id="lyrSpeedTxt" style="font-family:monospace; width:28px;">1.0x</span>
+      <span style="color:var(--dim); font-size:10px; margin-left:4px;">Größe:</span>
+      <input type="range" id="lyrFontSize" class="knob-slider" style="width:65px;" min="12" max="34" step="1" value="16">
+      <span id="lyrFontSizeTxt" style="font-family:monospace; width:30px;">16px</span>
+      <select id="lyrColorSel" style="padding:2px 5px; font-size:10px;" title="Schriftfarbe für Songtext">
+        <option value="#f8fafc">Farbe: Weiß</option>
+        <option value="#ffb703">Farbe: Amber</option>
+        <option value="#38bdf8">Farbe: Cyan</option>
+        <option value="#4ade80">Farbe: Grün</option>
+        <option value="#fef08a">Farbe: Gelb</option>
+      </select>
+      <button id="lyrEditBtn" class="btn-accent" style="padding:3px 9px;">TEXT BEARBEITEN</button>
+      <button id="lyrMaxBtn" class="btn-accent" style="padding:3px 9px;" title="Teleprompter vergrößern (Taste F)">⛶ MAX</button>
+    </div>
+  </div>
+  <div class="lyrics-view" id="lyricsView" style="font-size: 16px; color: rgb(248, 250, 252);">[INTRO — 4 Takte]
+Welcome to the FRZNFRGS Stage Prompter!
+
+[VERSE 1]
+Klicke oben auf "TEXT BEARBEITEN", um deinen eigenen Songtext einzufügen.
+Mit ▶ PLAY scrollt der Text passend zur getappten BPM-Zahl automatisch nach unten.
+Mit ■ STOP (TOP) hält er sofort an und springt wieder ganz an den Anfang zurück.
+
+[CHORUS]
+Jeder Song in deiner Setlist speichert seine eigene BPM-Zahl, Vorlauf-Takte und Mixer-Szene.
+Drücke [F] oder ⛶ MAX für den halbtransparenten Bühnen-Overlay-Modus über den Fadern!
+
+(c) FRZNFRGS — Built with AI Assistance</div>
+  <textarea class="lyrics-edit hidden" id="lyricsEdit" placeholder="Songtext hier einfügen oder tippen..." style="font-size: 16px; color: rgb(248, 250, 252);"></textarea>
+</div>
+
+<div class="mixer-desk">
+  <div class="desk-section" id="inSection"></div>
+  <div class="desk-divider"></div>
+  <div class="desk-section" id="busSection"></div>
+</div>
+
+
+<div class="service-drawer hidden" id="serviceDrawer">
+  <div class="service-group">
+    <span style="color:var(--orange); font-weight:800; font-size:10px;">SYSTEM &amp; OPTIK:</span>
+    <select id="layoutSel" title="Mixer-Style wählen">
+      <option value="studio">Style: Studio Console</option>
+      <option value="broadcast">Style: Broadcast / Podcast</option>
+      <option value="compact">Style: Kompakt (Schmal)</option>
+      <option value="touch">Style: Tablet / Handy Touch</option>
+    </select>
+    <select id="themeSel" title="Farb-Theme wählen">
+      <option value="dark">Theme: Behringer Dark</option>
+      <option value="oled">Theme: OLED Pure Black</option>
+      <option value="cubase">Theme: Steinberg Cubase</option>
+      <option value="blue">Theme: Midnight Studio</option>
+      <option value="analog">Theme: Analog Console</option>
+      <option value="dusk">Theme: Stage Dusk (Mittel)</option>
+      <option value="light">Theme: Daylight / Bühne</option>
+      <option value="yamaha">Theme: Yamaha Pro Audio</option>
+      <option value="flow8">Theme: Behringer FLOW 8 App</option>
+      <option value="sketch">✏️ Handgezeichnet (Sketch)</option>
+    </select>
+  </div>
+  <div class="service-group">
+    <span class="shortcut-hint" title="Tastatur- &amp; Fußpedal-Befehle">KEYS: [SPACE] Play/Pause | [T] Tap | [M] Mute Inputs | [↑/↓] Song</span>
+  </div>
+  <div class="service-group">
+    <span style="color:var(--cyan); font-weight:800; font-size:10px;">GESAMT-BACKUP:</span>
+    <button id="openPatchbayBtn" class="btn-accent" title="Audio- &amp; Verkabelungs-Patchbay öffnen">🔌 PATCHBAY</button>
+    <button id="exportBtn" class="btn-save">EXPORT (JSON)</button>
+    <button id="importBtn" class="btn-send">IMPORT (JSON)</button>
+    <input type="file" id="importFile" accept=".json" style="display:none;">
+  </div>
+</div>
+
+<div class="arm-rest" id="armRest" title="Klicken zum Auf-/Zuklappen des Service-Fachs (Themes, Layout, Backup)">
+  <span class="arm-rest-hint" id="armRestHint">▲ SERVICE &amp; BACKUP AUFKLAPPEN ▲</span>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="mTitle">Parameter</h3><button id="mClose">✕ Schließen</button></div>
+    <div id="mBody"></div>
+  </div>
+</div>
+<!-- === BLOCK 4b ENDE === -->
+
+
+
+
+
+<!-- === BLOCK 5 START: DATENMODELL & MIDI-HELFER === -->
+<script>
+const inChannels = new Array(
+  { id: "CH 1", label: "VOCAL 1", ch: 1, gain: true, p48: true },
+  { id: "CH 2", label: "VOCAL 2", ch: 2, gain: true, p48: true },
+  { id: "CH 3", label: "GUITAR", ch: 3, gain: true, p48: false },
+  { id: "CH 4", label: "KEYS", ch: 4, gain: true, p48: false },
+  { id: "CH 5/6", label: "SYNTH ST", ch: 5, gain: true, p48: false },
+  { id: "CH 7/8", label: "LINE IN", ch: 6, gain: true, p48: false },
+  { id: "USB/BT", label: "PC / BT", ch: 7, gain: false, p48: false }
+);
+const busChannels = new Array(
+  { id: "MASTER", label: "MAIN L/R", ch: 8, main: true, eq9: true, pan: true },
+  { id: "BUS 1", label: "MON 1", ch: 9, main: false, eq9: true, pan: false },
+  { id: "BUS 2", label: "MON 2", ch: 10, main: false, eq9: true, pan: false },
+  { id: "FX 1", label: "REVERB", ch: 11, main: false, eq9: false, pan: false },
+  { id: "FX 2", label: "DELAY", ch: 12, main: false, eq9: false, pan: false }
+);
+const state = {}, uiRefs = {};
+const fxState = { fx1Preset: 0, fx1P1: 64, fx1P2: false, fx2Preset: 0, fx2P1: 64, fx2P2: false, fxMute: false };
+for (let i = 1; i <= 12; i++) {
+  state[i] = {
+    lvl: 111, pan: 64, mute: false, solo: false,
+    gain: 32, lc: 0, comp: 0, p48: false, vis: true,
+    eq4: new Array(64, 64, 64, 64),
+    sends: new Array(0, 0, 0, 0),
+    lim: 127,
+    eq9: new Array(64, 64, 64, 64, 64, 64, 64, 64, 64)
+  };
+  uiRefs[i] = {};
+}
+let midiOut = null, midiIn = null;
+const myClientId = "dev_" + Math.random().toString(36).slice(2, 9);
+
+const midiQueue = {};
+let midiFlushTimer = null;
+function sendMidiBytes(arr) {
+  const hasLocalUsb = !!midiOut;
+  if (hasLocalUsb) midiOut.send(arr);
+  if (window.location.protocol.startsWith("http")) {
+    // Program Change (0xC0-0xCF) & Note (0x90-0x9F) sofort ohne Queue senden
+    if ((arr[0] & 0xF0) === 0xC0 || (arr[0] & 0xF0) === 0x90) {
+      fetch("/midi", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ bytes: arr, sender: myClientId, mirrorOnly: hasLocalUsb })
+      }).catch(() => {});
+      return;
+    }
+    const key = arr[0] + "_" + arr[1];
+    midiQueue[key] = JSON.stringify({ bytes: arr, sender: myClientId, mirrorOnly: hasLocalUsb });
+    if (!midiFlushTimer) {
+      midiFlushTimer = setTimeout(() => {
+        const items = Object.values(midiQueue);
+        for (const k in midiQueue) delete midiQueue[k];
+        midiFlushTimer = null;
+        items.forEach((body, idx) => {
+          setTimeout(() => {
+            fetch("/midi", { method: "POST", headers: { "Content-Type": "application/json" }, body }).catch(() => {});
+          }, idx * 8);
+        });
+      }, 25);
+    }
+  }
+}
+
+function sendCC(ch, cc, v) { sendMidiBytes(new Array(0xB0 + ch - 1, cc, Math.max(0, Math.min(127, Math.round(v))))); }
+function sendPC(ch, p) { sendMidiBytes(new Array(0xC0 + ch - 1, Math.max(0, Math.min(15, Math.round(p))))); }
+function sendNote(ch, n, v) { sendMidiBytes(new Array(0x90 + ch - 1, n, v)); }
+
+(function initLiveFaderMirror() {
+  if (!window.location.protocol.startsWith("http")) return;
+  let lastSeq = 0;
+  setInterval(() => {
+    fetch("/live-state")
+      .then(r => r.json())
+      .then(st => {
+        if (!st || !st.seq || st.seq === lastSeq) return;
+        lastSeq = st.seq;
+        if (st.sender === myClientId || !st.bytes || st.bytes.length < 3) return;
+        const status = st.bytes.at(0), cc = st.bytes.at(1), val = st.bytes.at(2);
+        if ((status & 0xF0) === 0xB0) {
+          const ch = (status & 0x0F) + 1;
+          if (ch >= 1 && ch <= 12 && state[ch]) {
+            if (cc === 7) state[ch].lvl = val;
+            else if (cc === 10) state[ch].pan = val;
+            else if (cc === 8 && ch <= 7) state[ch].gain = val;
+            else if (cc === 5 && ch <= 7) state[ch].mute = val > 63;
+            else if (cc === 6 && ch <= 7) state[ch].solo = val > 63;
+            else if (cc === 12 && ch <= 7) state[ch].p48 = val > 63;
+            else if (cc === 13 && ch <= 7) state[ch].vis = val > 63;
+            else if (cc === 16 && ch <= 7) state[ch].sends[2] = val;
+            else if (cc === 17 && ch <= 7) state[ch].sends[3] = val;
+            if (typeof updateChannelUI === "function") updateChannelUI(ch);
+            if (window.pulseChannelLed) window.pulseChannelLed(ch, state[ch].lvl);
+          }
+        }
+      })
+      .catch(() => {});
+  }, 100);
+})();
+
+const fmtDb = v => v === 0 ? "OFF" : ((-70 + ((v - 1) / 126) * 80) >= 0 ? "+" : "") + (-70 + ((v - 1) / 126) * 80).toFixed(1) + " dB";
+const fmtEq = v => (((v - 64) / 63) * 15 > 0.1 ? "+" : "") + (((v - 64) / 63) * 15).toFixed(1) + " dB";
+const fmtPan = v => v === 64 ? "C" : (v < 64 ? "L" + Math.round((64 - v) / 64 * 100) : "R" + Math.round((v - 64) / 63 * 100));
+
+function makeEl(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function makeRange(cls, min, max, val, onInput) { const r = document.createElement("input"); r.type = "range"; r.className = cls; r.min = min; r.max = max; r.value = val; r.oninput = () => onInput(parseInt(r.value)); return r; }
+function createScribble(ch, idText, defaultLabel) {
+  const box = makeEl("div", "scribble"), saved = localStorage.getItem("flow8_lbl_" + ch) || defaultLabel;
+  const top = makeEl("div", "scribble-ch", idText), name = makeEl("div", "scribble-name", saved);
+  uiRefs[ch].scribble = name; box.append(top, name);
+  box.onclick = () => { const next = prompt("Kanal-Beschriftung für " + idText + ":", name.textContent); if (next !== null && next.trim() !== "") { name.textContent = next.trim().toUpperCase(); localStorage.setItem("flow8_lbl_" + ch, name.textContent); } };
+  return box;
+}
+/* === BLOCK 5 ENDE === */
+
+
+
+
+/* === BLOCK 6 START: KANALZÜGE AUFBAUEN === */
+const dbMarks = new Array(
+  { t: "+10", p: "0%" },
+  { t: "0", p: "12.5%" },
+  { t: "-10", p: "25%" },
+  { t: "-20", p: "37.5%" },
+  { t: "-40", p: "62.5%" },
+  { t: "-70", p: "100%" }
+);
+
+const linkState = { ch12: false, ch34: false };
+function toggleStereoLink(pair, btn) {
+  linkState[pair] = !linkState[pair];
+  btn.classList.toggle("active", linkState[pair]);
+  const chA = pair === "ch12" ? 1 : 3, chB = chA + 1;
+  const panA = linkState[pair] ? 0 : 64, panB = linkState[pair] ? 127 : 64;
+  state[chA].pan = panA; state[chB].pan = panB;
+  if (uiRefs[chA].pan) { uiRefs[chA].pan.value = panA; uiRefs[chA].panTxt.textContent = fmtPan(panA); }
+  if (uiRefs[chB].pan) { uiRefs[chB].pan.value = panB; uiRefs[chB].panTxt.textContent = fmtPan(panB); }
+  sendCC(chA, 10, panA); sendCC(chB, 10, panB);
+  if (linkState[pair]) {
+    state[chB].lvl = state[chA].lvl;
+    if (uiRefs[chB].fader) { uiRefs[chB].fader.value = state[chA].lvl; uiRefs[chB].faderTxt.textContent = fmtDb(state[chA].lvl); }
+    sendCC(chB, 7, state[chA].lvl);
+  }
+}
+
+const inSection = document.getElementById("inSection");
+inChannels.forEach(c => {
+  const st = state[c.ch], ref = uiRefs[c.ch], strip = makeEl("div", "strip");
+  ref.strip = strip;
+
+  if (c.gain) {
+    const blk = makeEl("div", "ctrl-box ctrl-gain"), top = makeEl("div", "ctrl-top"), valSpan = makeEl("span", "", "0 dB");
+    const r = makeRange("knob-slider", 0, 127, st.gain, v => { st.gain = v; const db = Math.round(-20 + (v / 127) * 80); valSpan.textContent = (db >= 0 ? "+" : "") + db + " dB"; sendCC(c.ch, 8, v); });
+    ref.gain = r; ref.gainTxt = valSpan; top.append(makeEl("span", "", "GAIN"), valSpan); blk.append(top, r); strip.appendChild(blk);
+  } else {
+    const dig = makeEl("div", "ctrl-box ctrl-gain", "USB / BT STREAM");
+    dig.style.textAlign = "center"; dig.style.color = "#64748b"; dig.style.padding = "7px 0"; dig.style.fontWeight = "700"; strip.appendChild(dig);
+  }
+
+  const pBlk = makeEl("div", "ctrl-box ctrl-pan"), pTop = makeEl("div", "ctrl-top"), pLbl = makeEl("span", "pan-reset-lbl", "PAN / BAL"), pVal = makeEl("span", "", "C");
+  const pR = makeRange("knob-slider pan", 0, 127, 64, v => { st.pan = v; pVal.textContent = fmtPan(v); sendCC(c.ch, 10, v); });
+  const resetPan = () => { st.pan = 64; pR.value = 64; pVal.textContent = "C"; sendCC(c.ch, 10, 64); };
+  pLbl.onclick = resetPan; pR.ondblclick = resetPan; ref.pan = pR; ref.panTxt = pVal;
+  pTop.append(pLbl, pVal); pBlk.append(pTop, pR); strip.appendChild(pBlk);
+
+  const fxGrid = makeEl("div", "fx-mini-grid");
+  const fx1Box = makeEl("div", "ctrl-box"); fx1Box.style.marginBottom = "0";
+  const fx1Top = makeEl("div", "ctrl-top"), fx1Val = makeEl("span", "", "0%");
+  const fx1R = makeRange("knob-slider fx", 0, 127, 0, v => { st.sends[2] = v; fx1Val.textContent = Math.round((v / 127) * 100) + "%"; sendCC(c.ch, 16, v); });
+  ref.fx1 = fx1R; ref.fx1Txt = fx1Val; fx1Top.append(makeEl("span", "", "FX1"), fx1Val); fx1Box.append(fx1Top, fx1R);
+
+  const fx2Box = makeEl("div", "ctrl-box"); fx2Box.style.marginBottom = "0";
+  const fx2Top = makeEl("div", "ctrl-top"), fx2Val = makeEl("span", "", "0%");
+  const fx2R = makeRange("knob-slider fx", 0, 127, 0, v => { st.sends[3] = v; fx2Val.textContent = Math.round((v / 127) * 100) + "%"; sendCC(c.ch, 17, v); });
+  ref.fx2 = fx2R; ref.fx2Txt = fx2Val; fx2Top.append(makeEl("span", "", "FX2"), fx2Val); fx2Box.append(fx2Top, fx2R);
+  fxGrid.append(fx1Box, fx2Box); strip.appendChild(fxGrid);
+
+  const popRow = makeEl("div", "pop-row");
+  const bEq = makeEl("button", "pop-btn", "4-EQ"); bEq.onclick = () => openEq4(c.ch, c.id);
+  const bMon = makeEl("button", "pop-btn", "MON 1/2"); bMon.onclick = () => openSends(c.ch, c.id);
+  popRow.append(bEq, bMon);
+
+  let bSplit = null;
+  if (c.gain) {
+    if (c.ch === 1 || c.ch === 3) {
+      const bCmp = makeEl("button", "pop-btn", "COMP/LC"); bCmp.onclick = () => openPreamp(c.ch, c.id);
+      const bLnk = makeEl("button", "hw-sw vis", c.ch === 1 ? "LNK 1/2" : "LNK 3/4");
+      bLnk.classList.remove("active");
+      bLnk.onclick = () => toggleStereoLink(c.ch === 1 ? "ch12" : "ch34", bLnk);
+      popRow.append(bCmp, bLnk);
+    } else if (c.ch === 5 || c.ch === 6) {
+      const bCmp = makeEl("button", "pop-btn", "COMP/LC"); bCmp.onclick = () => openPreamp(c.ch, c.id);
+      bSplit = makeEl("button", "hw-sw vis", c.ch === 5 ? "SPLIT 5/6" : "SPLIT 7/8");
+      bSplit.classList.remove("active");
+      popRow.append(bCmp, bSplit);
+    } else {
+      const bCmp = makeEl("button", "pop-btn", "COMP / LOW CUT"); bCmp.style.gridColumn = "span 2"; bCmp.onclick = () => openPreamp(c.ch, c.id); popRow.appendChild(bCmp);
+    }
+  }
+  strip.appendChild(popRow);
+
+  const sw1 = makeEl("div", "btn-row");
+  if (c.p48) { const b48 = makeEl("button", "hw-sw p48", "+48V"); b48.onclick = () => { st.p48 = !st.p48; b48.classList.toggle("active", st.p48); sendCC(c.ch, 12, st.p48 ? 127 : 0); }; ref.b48 = b48; sw1.appendChild(b48); }
+  const bVis = makeEl("button", "hw-sw vis active", "ACTIVE");
+  bVis.onclick = () => {
+    st.vis = !st.vis;
+    bVis.classList.toggle("active", st.vis);
+    bVis.textContent = st.vis ? "ACTIVE" : "HIDDEN";
+    strip.classList.toggle("is-hidden", !st.vis);
+    sendCC(c.ch, 13, st.vis ? 127 : 0);
+    st.mute = !st.vis;
+    if (ref.bMute) ref.bMute.classList.toggle("active", st.mute);
+    sendCC(c.ch, 5, st.mute ? 127 : 0);
+  };
+  ref.bVis = bVis; sw1.appendChild(bVis); strip.appendChild(sw1);
+
+  const sw2 = makeEl("div", "btn-row");
+  const bSolo = makeEl("button", "hw-sw solo", "SOLO"); bSolo.onclick = () => { st.solo = !st.solo; bSolo.classList.toggle("active", st.solo); sendCC(c.ch, 6, st.solo ? 127 : 0); };
+  const bMute = makeEl("button", "hw-sw mute", "MUTE"); bMute.onclick = () => { st.mute = !st.mute; bMute.classList.toggle("active", st.mute); sendCC(c.ch, 5, st.mute ? 127 : 0); };
+  ref.bSolo = bSolo; ref.bMute = bMute; sw2.append(bSolo, bMute); strip.appendChild(sw2);
+
+  const stage = makeEl("div", "fader-stage"), scale = makeEl("div", "db-scale");
+  dbMarks.forEach(m => { const sp = makeEl("span", "", m.t); sp.style.top = m.p; scale.appendChild(sp); });
+  const wrap = makeEl("div", "fader-track-wrap"), readout = makeEl("div", "db-readout", fmtDb(st.lvl));
+  const fR = makeRange("main-fader", 0, 127, st.lvl, v => {
+    if (v >= 110 && v <= 112) { v = 111; fR.value = 111; }
+    st.lvl = v; readout.textContent = fmtDb(v); sendCC(c.ch, 7, v);
+    const partner = (c.ch === 1 && linkState.ch12) ? 2 : (c.ch === 2 && linkState.ch12) ? 1 : (c.ch === 3 && linkState.ch34) ? 4 : (c.ch === 4 && linkState.ch34) ? 3 : 0;
+    if (partner && uiRefs[partner].fader) {
+      state[partner].lvl = v; uiRefs[partner].fader.value = v; uiRefs[partner].faderTxt.textContent = fmtDb(v); sendCC(partner, 7, v);
+    }
+  });
+  ref.fader = fR; ref.faderTxt = readout; wrap.appendChild(fR); stage.append(scale, wrap);
+
+  if (bSplit) {
+    let splitActive = false, vL = st.lvl, vR = st.lvl;
+    const splitStage = makeEl("div", "fader-stage");
+    splitStage.style.display = "none";
+    splitStage.style.gap = "4px";
+    splitStage.style.padding = "6px 4px";
+
+    const splitReadout = makeEl("div", "db-readout", "");
+    splitReadout.style.display = "none";
+    splitReadout.style.fontSize = "8.5px";
+
+    function updateSplitCalc() {
+      const masterLvl = Math.max(vL, vR);
+      let bal = 64;
+      if (masterLvl > 0) {
+        if (vL >= vR) {
+          bal = Math.round(64 * (vR / vL));
+        } else {
+          bal = Math.round(127 - 63 * (vL / vR));
+        }
+      }
+      st.lvl = masterLvl;
+      st.pan = bal;
+      fR.value = masterLvl;
+      readout.textContent = fmtDb(masterLvl);
+      pR.value = bal;
+      pVal.textContent = fmtPan(bal);
+      const lblL = c.ch === 5 ? "5" : "7";
+      const lblR = c.ch === 5 ? "6" : "8";
+      splitReadout.textContent = lblL + ":" + Math.round((vL / 127) * 100) + "% | " + lblR + ":" + Math.round((vR / 127) * 100) + "%";
+      sendCC(c.ch, 7, masterLvl);
+      sendCC(c.ch, 10, bal);
+    }
+
+    const colL = makeEl("div"), colR = makeEl("div");
+    colL.style.cssText = "display:flex; flex-direction:column; align-items:center; flex:1; height:100%;";
+    colR.style.cssText = "display:flex; flex-direction:column; align-items:center; flex:1; height:100%;";
+
+    const tagL = makeEl("span", "", c.ch === 5 ? "CH 5" : "CH 7");
+    const tagR = makeEl("span", "", c.ch === 5 ? "CH 6" : "CH 8");
+    tagL.style.cssText = "font-size:8px; font-weight:800; color:#38bdf8; margin-bottom:2px;";
+    tagR.style.cssText = "font-size:8px; font-weight:800; color:#ffb703; margin-bottom:2px;";
+
+    const fL = makeRange("main-fader", 0, 127, vL, val => {
+      if (val >= 110 && val <= 112) { val = 111; fL.value = 111; }
+      vL = val; updateSplitCalc();
+    });
+    const fR2 = makeRange("main-fader", 0, 127, vR, val => {
+      if (val >= 110 && val <= 112) { val = 111; fR2.value = 111; }
+      vR = val; updateSplitCalc();
+    });
+    fL.style.width = "24px"; fR2.style.width = "24px";
+    colL.append(tagL, fL);
+    colR.append(tagR, fR2);
+    splitStage.append(colL, colR);
+
+    bSplit.onclick = () => {
+      splitActive = !splitActive;
+      bSplit.classList.toggle("active", splitActive);
+      if (splitActive) {
+        vL = st.pan <= 64 ? st.lvl : Math.round(st.lvl * ((127 - st.pan) / 63));
+        vR = st.pan >= 64 ? st.lvl : Math.round(st.lvl * (st.pan / 64));
+        fL.value = vL; fR2.value = vR;
+        updateSplitCalc();
+        stage.style.display = "none";
+        readout.style.display = "none";
+        splitStage.style.display = "flex";
+        splitReadout.style.display = "block";
+      } else {
+        splitStage.style.display = "none";
+        splitReadout.style.display = "none";
+        stage.style.display = "flex";
+        readout.style.display = "block";
+      }
+    };
+
+    strip.append(stage, splitStage, readout, splitReadout, createScribble(c.ch, c.id, c.label));
+  } else {
+    strip.append(stage, readout, createScribble(c.ch, c.id, c.label));
+  }
+
+  inSection.appendChild(strip);
+});
+
+const busSection = document.getElementById("busSection");
+busChannels.forEach(b => {
+  const st = state[b.ch], ref = uiRefs[b.ch], strip = makeEl("div", "strip bus" + (b.main ? " main" : ""));
+  if (b.pan) {
+    const pBlk = makeEl("div", "ctrl-box ctrl-pan"), pTop = makeEl("div", "ctrl-top"), pLbl = makeEl("span", "pan-reset-lbl", "MAIN BAL"), pVal = makeEl("span", "", "C");
+    const pR = makeRange("knob-slider pan", 0, 127, 64, v => { st.pan = v; pVal.textContent = fmtPan(v); sendCC(b.ch, 10, v); });
+    const resetPan = () => { st.pan = 64; pR.value = 64; pVal.textContent = "C"; sendCC(b.ch, 10, 64); };
+    pLbl.onclick = resetPan; pR.ondblclick = resetPan; ref.pan = pR; ref.panTxt = pVal; pTop.append(pLbl, pVal); pBlk.append(pTop, pR); strip.appendChild(pBlk);
+  } else {
+    const tag = makeEl("div", "ctrl-box ctrl-pan", "OUTPUT BUS"); tag.style.textAlign = "center"; tag.style.color = "var(--dim)"; tag.style.padding = "7px 0"; tag.style.fontWeight = "700"; strip.appendChild(tag);
+  }
+  if (b.eq9) {
+    const pg = makeEl("div", "pop-row"), btn = makeEl("button", "pop-btn", "9-BAND GEQ & LIMITER");
+    btn.style.gridColumn = "span 2"; btn.style.borderColor = "#38bdf8"; btn.style.color = "#38bdf8"; btn.onclick = () => openBusEq(b.ch, b.label); pg.appendChild(btn); strip.appendChild(pg);
+  } else { const sp = makeEl("div"); sp.style.height = "28px"; strip.appendChild(sp); }
+  const stage = makeEl("div", "fader-stage"), scale = makeEl("div", "db-scale");
+  dbMarks.forEach(m => { const sp = makeEl("span", "", m.t); sp.style.top = m.p; scale.appendChild(sp); });
+  const wrap = makeEl("div", "fader-track-wrap"), readout = makeEl("div", "db-readout", fmtDb(st.lvl));
+  const fR = makeRange("main-fader", 0, 127, st.lvl, v => {
+    if (v >= 110 && v <= 112) { v = 111; fR.value = 111; }
+    st.lvl = v; readout.textContent = fmtDb(v); sendCC(b.ch, 7, v);
+  });
+  ref.fader = fR; ref.faderTxt = readout; wrap.appendChild(fR); stage.append(scale, wrap);
+  strip.append(stage, readout, createScribble(b.ch, b.id, b.label));
+  busSection.appendChild(strip);
+});
+/* === BLOCK 6 ENDE === */
+
+
+
+
+
+
+/* === BLOCK 7a START: THEMES, LAYOUTS, LOCK, ARMREST & POPUPS === */
+const layoutSel = document.getElementById("layoutSel"), themeSel = document.getElementById("themeSel");
+function applyLayout(mode) {
+  document.body.classList.remove("layout-broadcast", "layout-compact", "layout-touch");
+  if (mode !== "studio") document.body.classList.add("layout-" + mode);
+  layoutSel.value = mode;
+  localStorage.setItem("flow8_ui_layout", mode);
+}
+function applyTheme(theme) {
+  document.body.classList.remove(
+    "theme-oled", "theme-cubase", "theme-blue", "theme-analog",
+    "theme-dusk", "theme-light", "theme-yamaha", "theme-flow8", "theme-sketch"
+  );
+  if (theme !== "dark") document.body.classList.add("theme-" + theme);
+  themeSel.value = theme;
+  localStorage.setItem("flow8_ui_theme", theme);
+}
+layoutSel.onchange = () => applyLayout(layoutSel.value);
+themeSel.onchange = () => applyTheme(themeSel.value);
+applyLayout(localStorage.getItem("flow8_ui_layout") || (window.innerWidth < 900 ? "touch" : "studio"));
+applyTheme(localStorage.getItem("flow8_ui_theme") || "dark");
+
+const rackDrawer = document.getElementById("rackDrawer"), toggleRackBtn = document.getElementById("toggleRackBtn");
+toggleRackBtn.onclick = () => { rackDrawer.classList.toggle("hidden"); toggleRackBtn.classList.toggle("active", !rackDrawer.classList.contains("hidden")); };
+const sceneBar = document.getElementById("sceneBar"), toggleSceneBtn = document.getElementById("toggleSceneBtn");
+toggleSceneBtn.onclick = () => { sceneBar.classList.toggle("hidden"); toggleSceneBtn.classList.toggle("active", !sceneBar.classList.contains("hidden")); };
+const serviceDrawer = document.getElementById("serviceDrawer");
+const toggleServiceBtn = document.getElementById("toggleServiceBtn");
+const armRest = document.getElementById("armRest");
+const armRestHint = document.getElementById("armRestHint");
+
+function toggleServicePanel() {
+  if (!serviceDrawer) return;
+  serviceDrawer.classList.toggle("hidden");
+  const isOpen = !serviceDrawer.classList.contains("hidden");
+  if (toggleServiceBtn) {
+    toggleServiceBtn.classList.toggle("active", isOpen);
+    toggleServiceBtn.textContent = isOpen ? "▼ SETUP" : "▲ SETUP";
+  }
+  if (armRestHint) {
+    armRestHint.textContent = isOpen ? "▼ SERVICE & BACKUP ZUKLAPPEN ▼" : "▲ SERVICE & BACKUP AUFKLAPPEN ▲";
+  }
+}
+if (toggleServiceBtn) toggleServiceBtn.onclick = toggleServicePanel;
+if (armRest) armRest.onclick = toggleServicePanel;
+
+const fullscreenBtn = document.getElementById("fullscreenBtn");
+if (fullscreenBtn) {
+  fullscreenBtn.onclick = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  };
+  document.addEventListener("fullscreenchange", () => {
+    const isFs = !!document.fullscreenElement;
+    fullscreenBtn.classList.toggle("active", isFs);
+    fullscreenBtn.textContent = isFs ? "✕ VOLLBILD" : "⛶ VOLLBILD";
+  });
+}
+
+if (window.innerHeight < 820 && rackDrawer && !rackDrawer.classList.contains("hidden")) {
+  rackDrawer.classList.add("hidden");
+  if (toggleRackBtn) toggleRackBtn.classList.remove("active");
+}
+
+let isLiveLocked = false;
+const liveLockBtn = document.getElementById("liveLockBtn");
+if (liveLockBtn) {
+  liveLockBtn.onclick = () => {
+    isLiveLocked = !isLiveLocked;
+    liveLockBtn.textContent = isLiveLocked ? "🔒 LOCKED" : "🔓 LOCK";
+    liveLockBtn.classList.toggle("active", isLiveLocked);
+    const lockIds = new Array("saveSceneBtn", "overwriteSceneBtn", "delSceneBtn", "saveFxPresetBtn", "delFxPresetBtn", "lyrNewBtn", "lyrDelBtn", "lyrEditBtn");
+    lockIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.disabled = isLiveLocked;
+        el.style.opacity = isLiveLocked ? "0.4" : "1";
+        el.style.pointerEvents = isLiveLocked ? "none" : "auto";
+      }
+    });
+    document.querySelectorAll(".scribble").forEach(sc => {
+      sc.style.pointerEvents = isLiveLocked ? "none" : "auto";
+    });
+    const resetSnap = document.querySelector(".snap-btn.reset");
+    if (resetSnap) {
+      resetSnap.disabled = isLiveLocked;
+      resetSnap.style.opacity = isLiveLocked ? "0.4" : "1";
+      resetSnap.style.pointerEvents = isLiveLocked ? "none" : "auto";
+    }
+  };
+}
+
+const modal = document.getElementById("modal"), mTitle = document.getElementById("mTitle"), mBody = document.getElementById("mBody");
+document.getElementById("mClose").onclick = () => modal.classList.remove("open");
+modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
+
+function openEq4(ch, name) {
+  mTitle.textContent = name + " — 4-Band Channel EQ"; mBody.innerHTML = "";
+  const row = makeEl("div", "eq-row");
+  new Array("LOW", "LOW MID", "HI MID", "HIGH").forEach((lbl, i) => {
+    const col = makeEl("div", "eq-col"), valTxt = makeEl("span", "", fmtEq(state[ch].eq4[i]));
+    const r = makeRange("main-fader", 0, 127, state[ch].eq4[i], v => { state[ch].eq4[i] = v; valTxt.textContent = fmtEq(v); sendCC(ch, i + 1, v); });
+    r.style.height = "130px"; col.append(makeEl("label", "", lbl), r, valTxt); row.appendChild(col);
+  });
+  const rst = makeEl("button", "", "Flat Reset (0.0 dB)");
+  rst.onclick = () => { state[ch].eq4 = new Array(64, 64, 64, 64); for (let cc = 1; cc <= 4; cc++) sendCC(ch, cc, 64); openEq4(ch, name); };
+  mBody.append(row, rst); modal.classList.add("open");
+}
+
+function openSends(ch, name) {
+  mTitle.textContent = name + " — Monitor & FX Sends"; mBody.innerHTML = "";
+  const row = makeEl("div", "eq-row");
+  new Array({ l: "MON 1", cc: 14 }, { l: "MON 2", cc: 15 }, { l: "FX 1", cc: 16 }, { l: "FX 2", cc: 17 }).forEach((t, i) => {
+    const col = makeEl("div", "eq-col"), valTxt = makeEl("span", "", fmtDb(state[ch].sends[i]));
+    const r = makeRange("main-fader", 0, 127, state[ch].sends[i], v => {
+      state[ch].sends[i] = v; valTxt.textContent = fmtDb(v); sendCC(ch, t.cc, v);
+      if (i === 2 && uiRefs[ch].fx1) { uiRefs[ch].fx1.value = v; uiRefs[ch].fx1Txt.textContent = Math.round((v / 127) * 100) + "%"; }
+      if (i === 3 && uiRefs[ch].fx2) { uiRefs[ch].fx2.value = v; uiRefs[ch].fx2Txt.textContent = Math.round((v / 127) * 100) + "%"; }
+    });
+    r.style.height = "130px"; col.append(makeEl("label", "", t.l), r, valTxt); row.appendChild(col);
+  });
+  mBody.append(row); modal.classList.add("open");
+}
+
+function openPreamp(ch, name) {
+  mTitle.textContent = name + " — Compressor & Low Cut"; mBody.innerHTML = "";
+  const lcBox = makeEl("div", "ctrl-box"), lcTop = makeEl("div", "ctrl-top"), lcTxt = makeEl("span", "", Math.round(20 + (state[ch].lc / 127) * 580) + " Hz");
+  lcTop.append(makeEl("span", "", "LOW CUT (CC 9)"), lcTxt);
+  lcBox.append(lcTop, makeRange("knob-slider", 0, 127, state[ch].lc, v => { state[ch].lc = v; lcTxt.textContent = Math.round(20 + (v / 127) * 580) + " Hz"; sendCC(ch, 9, v); }));
+  const cmpBox = makeEl("div", "ctrl-box"), cmpTop = makeEl("div", "ctrl-top"), cmpTxt = makeEl("span", "", state[ch].comp + "%");
+  cmpTop.append(makeEl("span", "", "COMPRESSOR (CC 11)"), cmpTxt);
+  cmpBox.append(cmpTop, makeRange("knob-slider", 0, 100, state[ch].comp, v => { state[ch].comp = v; cmpTxt.textContent = v + "%"; sendCC(ch, 11, v); }));
+  mBody.append(lcBox, cmpBox); modal.classList.add("open");
+}
+
+function openBusEq(ch, name) {
+  mTitle.textContent = name + " — 9-Band GEQ, Limiter & Delay"; mBody.innerHTML = "";
+  const limBox = makeEl("div", "ctrl-box"), limTop = makeEl("div", "ctrl-top"), limTxt = makeEl("span", "", (-30 + (state[ch].lim / 127) * 30).toFixed(1) + " dB");
+  limTop.append(makeEl("span", "", "LIMITER THRESHOLD (CC 8)"), limTxt);
+  limBox.append(limTop, makeRange("knob-slider", 0, 127, state[ch].lim, v => { state[ch].lim = v; limTxt.textContent = (-30 + (v / 127) * 30).toFixed(1) + " dB"; sendCC(ch, 8, v); }));
+
+  const dlyVal = state[ch].delay || 0;
+  const fmtDly = v => Math.round((v / 127) * 500) + " ms (" + ((v / 127) * 171.5).toFixed(1) + " m)";
+  const dlyBox = makeEl("div", "ctrl-box"), dlyTop = makeEl("div", "ctrl-top"), dlyTxt = makeEl("span", "", fmtDly(dlyVal));
+  dlyTop.append(makeEl("span", "", "SPEAKER / BUS DELAY (CC 20)"), dlyTxt);
+  dlyBox.append(dlyTop, makeRange("knob-slider pan", 0, 127, dlyVal, v => { state[ch].delay = v; dlyTxt.textContent = fmtDly(v); sendCC(ch, 20, v); }));
+
+  const row = makeEl("div", "eq-row");
+  new Array("62Hz","125Hz","250Hz","500Hz","1kHz","2kHz","4kHz","8kHz","16kHz").forEach((f, i) => {
+    const col = makeEl("div", "eq-col"), valTxt = makeEl("span", "", fmtEq(state[ch].eq9[i]));
+    const r = makeRange("main-fader", 0, 127, state[ch].eq9[i], v => { state[ch].eq9[i] = v; valTxt.textContent = fmtEq(v); sendCC(ch, 11 + i, v); });
+    r.style.height = "120px"; col.append(makeEl("label", "", f), r, valTxt); row.appendChild(col);
+  });
+  const rst = makeEl("button", "", "9-Band Flat & Delay Reset");
+  rst.onclick = () => {
+    state[ch].eq9 = new Array(64, 64, 64, 64, 64, 64, 64, 64, 64);
+    state[ch].delay = 0;
+    for (let cc = 11; cc <= 19; cc++) sendCC(ch, cc, 64);
+    sendCC(ch, 20, 0);
+    openBusEq(ch, name);
+  };
+  mBody.append(limBox, dlyBox, row, rst); modal.classList.add("open");
+}
+
+const defaultPatchbay = {
+  in1: { jack: "XLR Mic", note: "Vocals 1 (Dynamic / +48V)" },
+  in2: { jack: "XLR Mic", note: "Vocals 2 / Backing" },
+  in3: { jack: "XLR/TRS Combo", note: "Electric / Acoustic Guitar" },
+  in4: { jack: "XLR/TRS Combo", note: "Keys / Acoustic Instrument" },
+  in56: { jack: "2x TRS L/R", note: "Synthesizer / Stereo Playback" },
+  in78: { jack: "2x TRS L/R", note: "Line In / Backup Player" },
+  usbbt: { jack: "USB / BT", note: "PC DAW & Backing Tracks" },
+  outMain: { jack: "2x XLR Main", note: "FOH Main PA / Studio Monitors L/R" },
+  outMon1: { jack: "TRS Send 1", note: "Stage Monitor 1 / In-Ear" },
+  outMon2: { jack: "TRS Send 2", note: "Stage Monitor 2 / Drum Fill" }
+};
+
+function getPatchbayData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("flow8_patchbay") || "null");
+    if (saved) return Object.assign({}, defaultPatchbay, saved);
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(defaultPatchbay));
+}
+
+function openPatchbay() {
+  mTitle.textContent = "Audio & Cabling Patchbay (BEHRINGER FLOW 8)";
+  mBody.innerHTML = "";
+  const data = getPatchbayData();
+  const rows = new Array(
+    { key: "in1", ch: 1, port: "FLOW IN 1" }, { key: "in2", ch: 2, port: "FLOW IN 2" },
+    { key: "in3", ch: 3, port: "FLOW IN 3" }, { key: "in4", ch: 4, port: "FLOW IN 4" },
+    { key: "in56", ch: 5, port: "FLOW IN 5/6" }, { key: "in78", ch: 6, port: "FLOW IN 7/8" },
+    { key: "usbbt", ch: 7, port: "FLOW USB/BT" }, { key: "outMain", ch: 8, port: "MAIN OUT L/R" },
+    { key: "outMon1", ch: 9, port: "MON 1 OUT" }, { key: "outMon2", ch: 10, port: "MON 2 OUT" }
+  );
+  const list = makeEl("div");
+  list.style.cssText = "display:flex; flex-direction:column; gap:5px; max-height:62vh; overflow-y:auto; padding-right:4px;";
+  rows.forEach(r => {
+    const line = makeEl("div");
+    line.style.cssText = "display:grid; grid-template-columns:115px 110px 1fr; gap:6px; align-items:center; background:rgba(0,0,0,0.35); padding:4px 6px; border-radius:4px; border:1px solid #333846;";
+    const chName = (r.ch && uiRefs[r.ch] && uiRefs[r.ch].scribble) ? " (" + uiRefs[r.ch].scribble.textContent + ")" : "";
+    const lbl = makeEl("span", "", r.port + chName);
+    lbl.style.cssText = "font-weight:800; font-size:10px; color:" + (r.ch >= 8 ? "#ffb703" : "#f4f4f5") + ";";
+    const jackInp = document.createElement("input");
+    jackInp.type = "text"; jackInp.value = data[r.key].jack || ""; jackInp.placeholder = "Jack...";
+    jackInp.style.cssText = "background:#0d0f14; color:#38bdf8; border:1px solid #3f4656; border-radius:3px; padding:3px 5px; font-size:10px; font-family:monospace; width:100%; user-select:text;";
+    const noteInp = document.createElement("input");
+    noteInp.type = "text"; noteInp.value = data[r.key].note || ""; noteInp.placeholder = "Connected gear / cable route...";
+    noteInp.style.cssText = "background:#0d0f14; color:#f4f4f5; border:1px solid #3f4656; border-radius:3px; padding:3px 6px; font-size:10px; width:100%; user-select:text;";
+    const savePatch = () => {
+      const cur = getPatchbayData();
+      cur[r.key] = { jack: jackInp.value, note: noteInp.value };
+      localStorage.setItem("flow8_patchbay", JSON.stringify(cur));
+    };
+    jackInp.oninput = savePatch; noteInp.oninput = savePatch;
+    line.append(lbl, jackInp, noteInp); list.appendChild(line);
+  });
+  const footer = makeEl("div");
+  footer.style.cssText = "margin-top:10px; display:flex; justify-content:space-between; align-items:center;";
+  const info = makeEl("span", "", "All changes are saved automatically.");
+  info.style.cssText = "font-size:10px; color:#9ca3af;";
+  const rstBtn = makeEl("button", "", "Reset Default");
+  rstBtn.onclick = () => {
+    if (!confirm("Reset patchbay to default template?")) return;
+    localStorage.setItem("flow8_patchbay", JSON.stringify(defaultPatchbay));
+    openPatchbay();
+  };
+  footer.append(info, rstBtn); mBody.append(list, footer); modal.classList.add("open");
+}
+
+const openPatchbayBtn = document.getElementById("openPatchbayBtn");
+if (openPatchbayBtn) openPatchbayBtn.onclick = openPatchbay;
+/* === BLOCK 7a ENDE === */
+
+
+
+
+
+
+
+/* === BLOCK 8a START: FX-METADATEN & EIGENE FX-PRESETS === */
+const fx1Meta = new Array(
+  { n: "01: Ambience", p1: "Decay", p2: "Pre-Dly" },
+  { n: "02: Perc. Reverb 1", p1: "Decay", p2: "Filter" },
+  { n: "03: Perc. Reverb 2", p1: "Decay", p2: "Pre-Dly" },
+  { n: "04: Guitar Reverb 1", p1: "Decay", p2: "Filter" },
+  { n: "05: Guitar Reverb 2", p1: "Decay", p2: "Pre-Dly" },
+  { n: "06: Chamber", p1: "Decay", p2: "Pre-Dly" },
+  { n: "07: Room", p1: "Decay", p2: "Pre-Dly" },
+  { n: "08: Concert", p1: "Decay", p2: "Pre-Dly" },
+  { n: "09: Church", p1: "Decay", p2: "Pre-Dly" },
+  { n: "10: Cathedral", p1: "Decay", p2: "Pre-Dly" },
+  { n: "11: Temple", p1: "Decay", p2: "Pre-Dly" },
+  { n: "12: Stadium", p1: "Decay", p2: "Pre-Dly" },
+  { n: "13: Flanger", p1: "Speed", p2: "Feedbk" },
+  { n: "14: Soft Chorus", p1: "Speed", p2: "Depth" },
+  { n: "15: Warm Chorus", p1: "Speed", p2: "Depth" },
+  { n: "16: Deep Chorus", p1: "Speed", p2: "Depth" }
+);
+
+const fx2Meta = new Array(
+  { n: "01: Delay 1/1", p1: "Time", p2: "Feedbk" },
+  { n: "02: Delay 1/2", p1: "Time", p2: "Feedbk" },
+  { n: "03: Delay 1/3", p1: "Time", p2: "Feedbk" },
+  { n: "04: Delay 2/1", p1: "Time", p2: "Feedbk" },
+  { n: "05: Echo 1/1", p1: "Time", p2: "Filter" },
+  { n: "06: Echo 1/2", p1: "Time", p2: "Filter" },
+  { n: "07: Echo 1/3", p1: "Time", p2: "Filter" },
+  { n: "08: Echo 2/1", p1: "Time", p2: "Filter" },
+  { n: "09: Wide Echo", p1: "Time", p2: "Spread" },
+  { n: "10: Ping Pong", p1: "Time", p2: "Feedbk" },
+  { n: "11: Ping Pong 1/3", p1: "Time", p2: "Feedbk" },
+  { n: "12: Ping Pong R>L", p1: "Time", p2: "Feedbk" },
+  { n: "13: Flanger", p1: "Speed", p2: "Feedbk" },
+  { n: "14: Soft Chorus", p1: "Speed", p2: "Depth" },
+  { n: "15: Warm Chorus", p1: "Speed", p2: "Depth" },
+  { n: "16: Deep Chorus", p1: "Speed", p2: "Depth" }
+);
+
+function getFxP2Val(n) {
+  const raw = fxState["fx" + n + "P2"];
+  if (typeof raw === "boolean") return raw ? 127 : 64;
+  return typeof raw === "number" ? raw : 64;
+}
+
+function updateFxLabels(n) {
+  const metaList = n === 1 ? fx1Meta : fx2Meta;
+  const idx = fxState["fx" + n + "Preset"] || 0;
+  const info = metaList.at(idx) || metaList.at(0);
+  const p1Lbl = document.getElementById("fx" + n + "P1Lbl");
+  const p2Lbl = document.getElementById("fx" + n + "P2Lbl");
+  if (p1Lbl) p1Lbl.textContent = info.p1 + ":";
+  if (p2Lbl) p2Lbl.textContent = info.p2 + ":";
+}
+
+function sendOnlyFxToMixer() {
+  const v1P2 = getFxP2Val(1);
+  fxState.fx1P2 = v1P2;
+  document.getElementById("fx1Sel").value = fxState.fx1Preset;
+  document.getElementById("fx1P1").value = fxState.fx1P1;
+  document.getElementById("fx1P1Txt").textContent = Math.round((fxState.fx1P1 / 127) * 100) + "%";
+  document.getElementById("fx1P2").value = v1P2;
+  document.getElementById("fx1P2Txt").textContent = Math.round((v1P2 / 127) * 100) + "%";
+  updateFxLabels(1);
+  sendPC(14, fxState.fx1Preset);
+  setTimeout(() => {
+    sendCC(14, 1, fxState.fx1P1);
+    sendCC(14, 2, v1P2);
+  }, 120);
+
+  const v2P2 = getFxP2Val(2);
+  fxState.fx2P2 = v2P2;
+  document.getElementById("fx2Sel").value = fxState.fx2Preset;
+  document.getElementById("fx2P1").value = fxState.fx2P1;
+  document.getElementById("fx2P1Txt").textContent = Math.round((fxState.fx2P1 / 127) * 100) + "%";
+  document.getElementById("fx2P2").value = v2P2;
+  document.getElementById("fx2P2Txt").textContent = Math.round((v2P2 / 127) * 100) + "%";
+  updateFxLabels(2);
+  setTimeout(() => {
+    sendPC(15, fxState.fx2Preset);
+    setTimeout(() => {
+      sendCC(15, 1, fxState.fx2P1);
+      sendCC(15, 2, v2P2);
+    }, 120);
+  }, 240);
+
+  if (fxState.ret1 !== undefined) { state[11].lvl = fxState.ret1; updateChannelUI(11); sendCC(11, 7, fxState.ret1); }
+  if (fxState.ret2 !== undefined) { state[12].lvl = fxState.ret2; updateChannelUI(12); sendCC(12, 7, fxState.ret2); }
+}
+
+function getFxUserPresets() {
+  try { return JSON.parse(localStorage.getItem("flow8_fx_presets") || "{}"); } catch (e) { return {}; }
+}
+
+function refreshFxUserList(selectName) {
+  const sel = document.getElementById("fxUserPresetSel");
+  if (!sel) return;
+  const presets = getFxUserPresets();
+  sel.innerHTML = "";
+  const def = makeEl("option", "", "— Eigene FX-Presets —");
+  def.value = "";
+  sel.appendChild(def);
+  Object.keys(presets).forEach(name => {
+    const o = makeEl("option", "", name);
+    o.value = name;
+    if (name === selectName) o.selected = true;
+    sel.appendChild(o);
+  });
+}
+
+const fxUserPresetSel = document.getElementById("fxUserPresetSel");
+if (fxUserPresetSel) {
+  fxUserPresetSel.onchange = () => {
+    const data = getFxUserPresets()[fxUserPresetSel.value];
+    if (!data) return;
+    Object.assign(fxState, data);
+    sendOnlyFxToMixer();
+  };
+}
+
+const saveFxPresetBtn = document.getElementById("saveFxPresetBtn");
+if (saveFxPresetBtn) {
+  saveFxPresetBtn.onclick = () => {
+    const name = prompt("Name für eigenes FX-Preset (speichert FX 1, FX 2 & Returns):");
+    if (!name || !name.trim()) return;
+    const presets = getFxUserPresets();
+    presets[name.trim()] = Object.assign({}, fxState, { ret1: state[11].lvl, ret2: state[12].lvl });
+    localStorage.setItem("flow8_fx_presets", JSON.stringify(presets));
+    refreshFxUserList(name.trim());
+  };
+}
+
+const delFxPresetBtn = document.getElementById("delFxPresetBtn");
+if (delFxPresetBtn) {
+  delFxPresetBtn.onclick = () => {
+    const sel = document.getElementById("fxUserPresetSel");
+    const presets = getFxUserPresets();
+    if (!sel || !presets[sel.value]) return;
+    if (confirm("FX-Preset '" + sel.value + "' wirklich löschen?")) {
+      delete presets[sel.value];
+      localStorage.setItem("flow8_fx_presets", JSON.stringify(presets));
+      refreshFxUserList();
+    }
+  };
+}
+
+refreshFxUserList();
+/* === BLOCK 8a ENDE === */
+
+
+
+
+
+
+
+
+/* === BLOCK 8b-1 START: FX 1/2 (4 SLIDER), TAP-BPM & SETLIST === */
+for (let n = 1; n <= 2; n++) {
+  const ch = n === 1 ? 14 : 15, metaList = n === 1 ? fx1Meta : fx2Meta, sel = document.getElementById("fx" + n + "Sel");
+  sel.innerHTML = "";
+  for (let p = 0; p < 16; p++) { const o = makeEl("option", "", metaList.at(p).n); o.value = p; sel.appendChild(o); }
+  sel.onchange = () => {
+    const val = parseInt(sel.value);
+    fxState["fx" + n + "Preset"] = val;
+    updateFxLabels(n);
+    sendPC(ch, val);
+    setTimeout(() => {
+      sendCC(ch, 1, fxState["fx" + n + "P1"]);
+      sendCC(ch, 2, getFxP2Val(n));
+    }, 120);
+  };
+  const p1 = document.getElementById("fx" + n + "P1"), p1Txt = document.getElementById("fx" + n + "P1Txt");
+  p1.oninput = () => {
+    const val = parseInt(p1.value);
+    fxState["fx" + n + "P1"] = val;
+    p1Txt.textContent = Math.round((val / 127) * 100) + "%";
+    sendCC(ch, 1, val);
+  };
+  const p2 = document.getElementById("fx" + n + "P2"), p2Txt = document.getElementById("fx" + n + "P2Txt");
+  p2.oninput = () => {
+    const val = parseInt(p2.value);
+    fxState["fx" + n + "P2"] = val;
+    p2Txt.textContent = Math.round((val / 127) * 100) + "%";
+    sendCC(ch, 2, val);
+  };
+  updateFxLabels(n);
+}
+
+const fxMuteBtn = document.getElementById("fxMuteBtn");
+fxMuteBtn.onclick = () => { fxState.fxMute = !fxState.fxMute; fxMuteBtn.classList.toggle("active", fxState.fxMute); sendCC(16, 1, fxState.fxMute ? 127 : 0); };
+
+let currentBpm = 120;
+const tapBtn = document.getElementById("tapBtn");
+const lyrBpmBadge = document.getElementById("lyrBpmBadge");
+let tapTimes = new Array();
+
+tapBtn.onclick = () => {
+  sendNote(16, 0, 127);
+  tapBtn.classList.add("flash");
+  setTimeout(() => tapBtn.classList.remove("flash"), 120);
+  const now = Date.now();
+  if (tapTimes.length > 0 && (now - tapTimes.at(-1)) > 2500) {
+    tapTimes = new Array();
+  }
+  tapTimes.push(now);
+  if (tapTimes.length > 4) tapTimes.shift();
+  if (tapTimes.length >= 2) {
+    let sum = 0;
+    for (let i = 1; i < tapTimes.length; i++) sum += (tapTimes.at(i) - tapTimes.at(i - 1));
+    const avgMs = sum / (tapTimes.length - 1);
+    const bpm = Math.round(60000 / avgMs);
+    if (bpm >= 30 && bpm <= 300) {
+      currentBpm = bpm;
+      tapBtn.textContent = "TAP: " + bpm + " BPM";
+      if (lyrBpmBadge) lyrBpmBadge.textContent = bpm + " BPM";
+    }
+  }
+};
+
+(function initLyricsPrompter() {
+  const drawer = document.getElementById("lyricsDrawer");
+  const toggleBtn = document.getElementById("toggleLyricsBtn");
+  const view = document.getElementById("lyricsView");
+  const edit = document.getElementById("lyricsEdit");
+  const preRollSel = document.getElementById("lyrPreRollSel");
+  const sceneLinkSel = document.getElementById("lyrSceneLinkSel");
+  const playBtn = document.getElementById("lyrPlayBtn");
+  const stopBtn = document.getElementById("lyrStopBtn");
+  const editBtn = document.getElementById("lyrEditBtn");
+  const songSel = document.getElementById("lyrSongSel");
+  const newBtn = document.getElementById("lyrNewBtn");
+  const delBtn = document.getElementById("lyrDelBtn");
+  const multSlider = document.getElementById("lyrSpeedMult");
+  const multTxt = document.getElementById("lyrSpeedTxt");
+  const sizeSlider = document.getElementById("lyrFontSize");
+  const sizeTxt = document.getElementById("lyrFontSizeTxt");
+  const colorSel = document.getElementById("lyrColorSel");
+  if (!drawer || !toggleBtn) return;
+
+  let countTimer = null;
+
+  function loadSetlist() {
+    try {
+      const raw = localStorage.getItem("flow8_setlist");
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    const legacy = localStorage.getItem("flow8_songtext");
+    return legacy ? { "Song 1": { text: legacy, bpm: 120, preRoll: 2, scene: "" } } : { "Demo Song": { text: view.textContent, bpm: 120, preRoll: 2, scene: "" } };
+  }
+
+  let setlist = loadSetlist();
+  let currentSong = localStorage.getItem("flow8_active_song") || Object.keys(setlist).at(0);
+  if (!setlist[currentSong]) currentSong = Object.keys(setlist).at(0);
+
+  function getSongEntry(title) {
+    const item = setlist[title];
+    if (typeof item === "string") {
+      setlist[title] = { text: item, bpm: currentBpm || 120, preRoll: 2, scene: "" };
+    } else if (!item) {
+      setlist[title] = { text: "", bpm: 120, preRoll: 2, scene: "" };
+    }
+    if (setlist[title].preRoll === undefined) setlist[title].preRoll = 2;
+    if (setlist[title].scene === undefined) setlist[title].scene = "";
+    return setlist[title];
+  }
+
+  function applySongBpm(bpmVal) {
+    const bpm = Math.max(30, Math.min(300, parseInt(bpmVal) || 120));
+    currentBpm = bpm;
+    if (tapBtn) tapBtn.textContent = "TAP: " + bpm + " BPM";
+    if (lyrBpmBadge) lyrBpmBadge.textContent = bpm + " BPM";
+  }
+
+  function refreshSongSceneDropdown(selectedScene) {
+    if (!sceneLinkSel) return;
+    const scenes = typeof getScenes === "function" ? getScenes() : {};
+    sceneLinkSel.innerHTML = "";
+    const noneOpt = makeEl("option", "", "Szene: Keine");
+    noneOpt.value = "";
+    sceneLinkSel.appendChild(noneOpt);
+    Object.keys(scenes).forEach(sName => {
+      const o = makeEl("option", "", "Szene: " + sName);
+      o.value = sName;
+      if (sName === selectedScene) o.selected = true;
+      sceneLinkSel.appendChild(o);
+    });
+  }
+
+  function triggerLinkedScene(sceneName) {
+    if (!sceneName) return;
+    const mainSceneSel = document.getElementById("sceneSelect");
+    const loadSceneBtn = document.getElementById("loadSceneBtn");
+    if (mainSceneSel && loadSceneBtn) {
+      const exists = Array.from(mainSceneSel.options).some(o => o.value === sceneName);
+      if (exists) {
+        mainSceneSel.value = sceneName;
+        loadSceneBtn.click();
+      }
+    }
+  }
+
+  function saveSetlist() {
+    localStorage.setItem("flow8_setlist", JSON.stringify(setlist));
+    localStorage.setItem("flow8_active_song", currentSong);
+  }
+
+  function renderSongList() {
+    if (!songSel) return;
+    songSel.innerHTML = "";
+    Object.keys(setlist).forEach(title => {
+      const entry = getSongEntry(title);
+      const o = makeEl("option", "", title + " (" + entry.bpm + " BPM)");
+      o.value = title;
+      if (title === currentSong) o.selected = true;
+      songSel.appendChild(o);
+    });
+    const cur = getSongEntry(currentSong);
+    view.textContent = cur.text || "";
+    applySongBpm(cur.bpm);
+    if (preRollSel) preRollSel.value = String(cur.preRoll);
+    refreshSongSceneDropdown(cur.scene);
+  }
+
+  renderSongList();
+/* === BLOCK 8b-1 ENDE === */
+
+
+
+
+
+
+
+
+/* === BLOCK 8b-2 START: LED-PRE-ROLL, SCROLL & SHORTCUTS === */
+  if (preRollSel) {
+    preRollSel.onchange = () => {
+      getSongEntry(currentSong).preRoll = parseInt(preRollSel.value) || 0;
+      saveSetlist();
+    };
+  }
+
+  if (sceneLinkSel) {
+    sceneLinkSel.onchange = () => {
+      const sName = sceneLinkSel.value;
+      getSongEntry(currentSong).scene = sName;
+      saveSetlist();
+      if (sName) triggerLinkedScene(sName);
+    };
+  }
+
+  if (tapBtn) {
+    tapBtn.addEventListener("click", () => {
+      const cur = getSongEntry(currentSong);
+      if (cur.bpm !== currentBpm) {
+        cur.bpm = currentBpm;
+        saveSetlist();
+        renderSongList();
+      }
+    });
+  }
+
+  if (lyrBpmBadge) {
+    lyrBpmBadge.style.cursor = "pointer";
+    lyrBpmBadge.title = "Klicken zum direkten Eingeben der Song-BPM";
+    lyrBpmBadge.onclick = () => {
+      const input = prompt("BPM für '" + currentSong + "' eingeben (30–300):", currentBpm);
+      const val = parseInt(input);
+      if (!isNaN(val) && val >= 30 && val <= 300) {
+        const cur = getSongEntry(currentSong);
+        cur.bpm = val;
+        applySongBpm(val);
+        saveSetlist();
+        renderSongList();
+      }
+    };
+  }
+
+  function applyLyricsStyle() {
+    const sz = sizeSlider.value + "px";
+    const col = colorSel.value;
+    view.style.fontSize = sz; edit.style.fontSize = sz;
+    view.style.color = col; edit.style.color = col;
+    sizeTxt.textContent = sz;
+    localStorage.setItem("flow8_lyr_size", sizeSlider.value);
+    localStorage.setItem("flow8_lyr_color", col);
+  }
+
+  if (localStorage.getItem("flow8_lyr_size")) sizeSlider.value = localStorage.getItem("flow8_lyr_size");
+  if (localStorage.getItem("flow8_lyr_color")) colorSel.value = localStorage.getItem("flow8_lyr_color");
+  applyLyricsStyle();
+  sizeSlider.oninput = applyLyricsStyle;
+  colorSel.onchange = applyLyricsStyle;
+
+  let isPlaying = false, isEditing = false, exactScroll = 0, lastFrameTime = 0;
+
+  const leds = document.querySelectorAll("#lyrLeds .lyr-led");
+  function updateLeds(step) {
+    leds.forEach((led, idx) => {
+      if (step <= 0) {
+        led.style.background = "#1e293b";
+        led.style.boxShadow = "none";
+      } else {
+        const activeIdx = (step - 1) % 4;
+        if (idx === activeIdx) {
+          const isOne = activeIdx === 0;
+          led.style.background = isOne ? "#ef4444" : "#22c55e";
+          led.style.boxShadow = isOne ? "0 0 10px #ef4444" : "0 0 10px #22c55e";
+        } else {
+          led.style.background = "#1e293b";
+          led.style.boxShadow = "none";
+        }
+      }
+    });
+  }
+
+  function clearCountTimer() {
+    if (countTimer) { clearInterval(countTimer); countTimer = null; }
+    updateLeds(0);
+  }
+
+  function stopScroll() {
+    clearCountTimer();
+    isPlaying = false;
+    playBtn.textContent = "▶ PLAY";
+    exactScroll = 0;
+    view.scrollTop = 0;
+  }
+
+  if (songSel) {
+    songSel.onchange = () => {
+      if (isEditing) {
+        getSongEntry(currentSong).text = edit.value;
+        isEditing = false;
+        edit.classList.add("hidden");
+        view.classList.remove("hidden");
+        editBtn.textContent = "TEXT BEARBEITEN";
+      }
+      stopScroll();
+      currentSong = songSel.value;
+      const cur = getSongEntry(currentSong);
+      view.textContent = cur.text || "";
+      applySongBpm(cur.bpm);
+      if (preRollSel) preRollSel.value = String(cur.preRoll);
+      refreshSongSceneDropdown(cur.scene);
+      saveSetlist();
+      if (cur.scene) triggerLinkedScene(cur.scene);
+    };
+  }
+
+  if (newBtn) {
+    newBtn.onclick = () => {
+      const name = prompt("Titel des neuen Songs:");
+      if (!name || !name.trim()) return;
+      const title = name.trim();
+      stopScroll();
+      if (!setlist[title]) {
+        setlist[title] = { text: "Neuer Songtext für " + title + "...\n\nHier über TEXT BEARBEITEN einfügen.", bpm: currentBpm || 120, preRoll: 2, scene: "" };
+      }
+      currentSong = title;
+      saveSetlist();
+      renderSongList();
+    };
+  }
+
+  if (delBtn) {
+    delBtn.onclick = () => {
+      const keys = Object.keys(setlist);
+      if (keys.length <= 1) return alert("Mindestens ein Song muss in der Setlist bleiben.");
+      if (!confirm("Song '" + currentSong + "' wirklich löschen?")) return;
+      stopScroll();
+      delete setlist[currentSong];
+      currentSong = Object.keys(setlist).at(0);
+      saveSetlist();
+      renderSongList();
+    };
+  }
+
+  toggleBtn.onclick = () => {
+    drawer.classList.toggle("hidden");
+    toggleBtn.classList.toggle("active", !drawer.classList.contains("hidden"));
+    if (!drawer.classList.contains("hidden")) refreshSongSceneDropdown(getSongEntry(currentSong).scene);
+  };
+
+  multSlider.oninput = () => { multTxt.textContent = parseFloat(multSlider.value).toFixed(1) + "x"; };
+
+  function scrollLoop(ts) {
+    if (!isPlaying) return;
+    if (lastFrameTime) {
+      const dt = (ts - lastFrameTime) / 1000;
+      const mult = parseFloat(multSlider.value) || 1.0;
+      exactScroll += (currentBpm / 120) * 14 * mult * dt;
+      view.scrollTop = exactScroll;
+      if (view.scrollTop + view.clientHeight >= view.scrollHeight - 1) {
+        isPlaying = false;
+        playBtn.textContent = "▶ PLAY";
+      }
+    }
+    lastFrameTime = ts;
+    if (isPlaying) requestAnimationFrame(scrollLoop);
+  }
+
+  function startActualScroll() {
+    updateLeds(0);
+    isPlaying = true;
+    playBtn.textContent = "❚❚ PAUSE";
+    exactScroll = view.scrollTop;
+    lastFrameTime = 0;
+    requestAnimationFrame(scrollLoop);
+  }
+
+  playBtn.onclick = () => {
+    if (isEditing) return;
+    if (isPlaying || countTimer) {
+      clearCountTimer();
+      isPlaying = false;
+      playBtn.textContent = "▶ PLAY";
+      return;
+    }
+    const bars = preRollSel ? (parseInt(preRollSel.value) || 0) : 0;
+    const totalBeats = bars * 4;
+    if (totalBeats > 0 && view.scrollTop < 5) {
+      let beat = 1;
+      const beatMs = Math.round(60000 / (currentBpm || 120));
+      updateLeds(beat);
+      playBtn.textContent = "T 1/" + bars + ": 1";
+      countTimer = setInterval(() => {
+        beat++;
+        if (beat <= totalBeats) {
+          updateLeds(beat);
+          const takt = Math.floor((beat - 1) / 4) + 1;
+          const schlag = ((beat - 1) % 4) + 1;
+          playBtn.textContent = "T " + takt + "/" + bars + ": " + schlag;
+        } else {
+          clearCountTimer();
+          startActualScroll();
+        }
+      }, beatMs);
+    } else {
+      startActualScroll();
+    }
+  };
+
+  stopBtn.onclick = stopScroll;
+
+  editBtn.onclick = () => {
+    isEditing = !isEditing;
+    if (isEditing) {
+      clearCountTimer();
+      isPlaying = false;
+      playBtn.textContent = "▶ PLAY";
+      edit.value = getSongEntry(currentSong).text || view.textContent;
+      view.classList.add("hidden");
+      edit.classList.remove("hidden");
+      editBtn.textContent = "SPEICHERN";
+      edit.focus();
+    } else {
+      const txt = edit.value.trim() ? edit.value : "Kein Songtext hinterlegt.";
+      getSongEntry(currentSong).text = txt;
+      view.textContent = txt;
+      saveSetlist();
+      edit.classList.add("hidden");
+      view.classList.remove("hidden");
+      editBtn.textContent = "TEXT BEARBEITEN";
+           exactScroll = 0;
+      view.scrollTop = 0;
+    }
+  };
+
+  const maxBtn = document.getElementById("lyrMaxBtn");
+  function toggleLyricsMax(forceState) {
+    const next = typeof forceState === "boolean" ? forceState : !drawer.classList.contains("maximized");
+    drawer.classList.toggle("maximized", next);
+    if (maxBtn) {
+      maxBtn.classList.toggle("active", next);
+      maxBtn.textContent = next ? "✕ MIN" : "⛶ MAX";
+    }
+  }
+  if (maxBtn) maxBtn.onclick = () => toggleLyricsMax();
+
+  document.addEventListener("keydown", e => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.code === "Space") {
+      e.preventDefault();
+      if (drawer.classList.contains("hidden")) toggleBtn.click();
+      playBtn.click();
+    } else if (e.key === "t" || e.key === "T") {
+      if (tapBtn) tapBtn.click();
+    } else if (e.key === "m" || e.key === "M") {
+      const mBtn = document.getElementById("muteInputsBtn");
+      if (mBtn) mBtn.click();
+    } else if (e.key === "f" || e.key === "F") {
+      if (drawer.classList.contains("hidden")) toggleBtn.click();
+      toggleLyricsMax();
+    } else if (e.code === "Escape" && drawer.classList.contains("maximized")) {
+      toggleLyricsMax(false);
+    } else if ((e.code === "PageDown" || e.code === "ArrowDown") && !drawer.classList.contains("hidden") && songSel) {
+      e.preventDefault();
+      if (songSel.selectedIndex < songSel.options.length - 1) {
+        songSel.selectedIndex++;
+        songSel.onchange();
+      }
+    } else if ((e.code === "PageUp" || e.code === "ArrowUp") && !drawer.classList.contains("hidden") && songSel) {
+      e.preventDefault();
+      if (songSel.selectedIndex > 0) {
+        songSel.selectedIndex--;
+        songSel.onchange();
+      }
+    }
+  });
+})();
+/* === BLOCK 8b-2 ENDE === */
+
+
+
+/* === BLOCK 8c START: CLEAR SOLO, MUTE INPUTS, SNAPSHOTS (CROSSFADE) & SYNC === */
+const clearSoloBtn = document.getElementById("clearSoloBtn");
+const muteInputsBtn = document.getElementById("muteInputsBtn");
+let inputsMutedAll = false;
+let preMuteSnapshot = new Array(false, false, false, false, false, false);
+
+// Output Safety-Cap (begrenzt MAIN & MON 1/2 gegen versehentliches Übersteuern)
+window.getOutputCap = () => {
+  const saved = localStorage.getItem("flow8_safety_cap");
+  return saved !== null ? parseInt(saved, 10) : 119; // Standard: 119 (+3.0 dB), 127 = AUS
+};
+
+function clampOutputLevel(ch, val) {
+  if (ch >= 8 && ch <= 10) {
+    const cap = window.getOutputCap();
+    if (val > cap) return cap;
+  }
+  return val;
+}
+
+function updateMasterAlerts() {
+  let anySolo = false;
+  for (let ch = 1; ch <= 7; ch++) { if (state[ch] && state[ch].solo) anySolo = true; }
+  if (clearSoloBtn) clearSoloBtn.classList.toggle("active", anySolo);
+}
+
+if (clearSoloBtn) {
+  clearSoloBtn.onclick = () => {
+    for (let ch = 1; ch <= 7; ch++) {
+      state[ch].solo = false;
+      if (uiRefs[ch].bSolo) uiRefs[ch].bSolo.classList.remove("active");
+      sendCC(ch, 6, 0);
+    }
+    updateMasterAlerts();
+  };
+}
+
+if (muteInputsBtn) {
+  muteInputsBtn.onclick = () => {
+    inputsMutedAll = !inputsMutedAll;
+    muteInputsBtn.classList.toggle("active", inputsMutedAll);
+    for (let ch = 1; ch <= 6; ch++) {
+      if (inputsMutedAll) {
+        preMuteSnapshot.splice(ch - 1, 1, state[ch].mute);
+        state[ch].mute = true;
+      } else {
+        state[ch].mute = preMuteSnapshot.at(ch - 1);
+      }
+      if (uiRefs[ch].bMute) uiRefs[ch].bMute.classList.toggle("active", state[ch].mute);
+      sendCC(ch, 5, state[ch].mute ? 127 : 0);
+    }
+  };
+}
+
+document.addEventListener("click", () => setTimeout(updateMasterAlerts, 10));
+
+const snapGrid = document.getElementById("snapGrid");
+snapGrid.style.gridTemplateColumns = "repeat(4, 1fr)";
+const snapPalette = ["#38bdf8", "#22c55e", "#f59e0b", "#a855f7", "#ec4899", "#14b8a6", "#eab308", "#f97316"];
+let activeCrossfadeTimer = null;
+
+function renderQuickSnaps() {
+  snapGrid.innerHTML = "";
+  const quickSnaps = JSON.parse(localStorage.getItem("flow8_quick_snaps") || "{}");
+
+  for (let s = 1; s <= 8; s++) {
+    const entry = quickSnaps[s];
+    const defaultCol = snapPalette[(s - 1) % snapPalette.length];
+    const label = (entry && entry.label) ? entry.label : "SNAP " + s;
+    const col = (entry && entry.color) ? entry.color : defaultCol;
+
+    const b = makeEl("button", "snap-btn", label);
+    b.style.setProperty("border-left", "4px solid " + col, "important");
+    if (entry) b.style.setProperty("color", "#fff", "important");
+    b.title = "Linksklick: Sanfter 1,5s Crossfade & Laden | Rechtsklick: Speichern, Name & Farbe";
+
+    b.oncontextmenu = (e) => {
+      e.preventDefault();
+      if (typeof isLiveLocked !== "undefined" && isLiveLocked) return alert("Bühnen-Sperre (LOCK) ist aktiv!");
+      const newName = prompt("Name für Snapshot " + s + ":", (entry && entry.label) ? entry.label : "Preset " + s);
+      if (newName === null) return;
+      const colChoice = prompt("Farbe (1=Blau, 2=Grün, 3=Orange, 4=Lila, 5=Pink, 6=Türkis, 7=Gold, 8=Rot-Orange):", String(s));
+      const idx = Math.max(0, Math.min(7, (parseInt(colChoice) || s) - 1));
+      quickSnaps[s] = {
+        label: newName.trim() || "SNAP " + s,
+        color: snapPalette[idx],
+        data: JSON.parse(JSON.stringify(state))
+      };
+      localStorage.setItem("flow8_quick_snaps", JSON.stringify(quickSnaps));
+      renderQuickSnaps();
+    };
+
+    b.onclick = () => {
+      if (!entry || !entry.data) {
+        alert("„" + label + "“ ist noch leer.\nRechtsklick auf die Taste speichert deinen aktuellen Mix inklusive Namen & Farbe.");
+        return;
+      }
+      snapGrid.querySelectorAll(".snap-btn").forEach((x, idx) => {
+        x.classList.remove("active");
+        const cEntry = quickSnaps[idx + 1];
+        const cCol = (cEntry && cEntry.color) ? cEntry.color : snapPalette[idx % snapPalette.length];
+        x.style.removeProperty("background");
+        x.style.removeProperty("border");
+        x.style.setProperty("border-left", "4px solid " + cCol, "important");
+        x.style.removeProperty("box-shadow");
+        if (cEntry) x.style.setProperty("color", "#fff", "important");
+        else x.style.removeProperty("color");
+      });
+
+      b.style.setProperty("background", col + "33", "important");
+      b.style.setProperty("border", "1.5px solid " + col, "important");
+      b.style.setProperty("border-left", "4px solid " + col, "important");
+      b.style.setProperty("box-shadow", "0 0 10px " + col + "80", "important");
+      b.style.setProperty("color", "#fff", "important");
+
+      // Start- und Zielpegel für sanften 1.5s Motorfader-Crossfade erfassen
+      const startLvls = {}, targetLvls = {};
+      for (let ch = 1; ch <= 12; ch++) {
+        startLvls[ch] = state[ch].lvl;
+        if (entry.data[ch]) {
+          targetLvls[ch] = clampOutputLevel(ch, entry.data[ch].lvl);
+          const keepLvl = state[ch].lvl;
+          Object.assign(state[ch], entry.data[ch]);
+          state[ch].lvl = keepLvl;
+        } else {
+          targetLvls[ch] = state[ch].lvl;
+        }
+      }
+      // EQs, Pans, Mutes & FX sofort übernehmen, während Fader sanft gleiten
+      syncAllToMixer();
+
+      clearInterval(activeCrossfadeTimer);
+      let step = 0;
+      const totalSteps = 30; // 30 Schritte à 50 ms = 1,5 Sekunden
+      activeCrossfadeTimer = setInterval(() => {
+        step++;
+        const ratio = step / totalSteps;
+        for (let ch = 1; ch <= 12; ch++) {
+          const nextLvl = Math.round(startLvls[ch] + (targetLvls[ch] - startLvls[ch]) * ratio);
+          if (state[ch].lvl !== nextLvl) {
+            state[ch].lvl = nextLvl;
+            updateChannelUI(ch);
+            sendCC(ch, 7, nextLvl);
+          }
+        }
+        if (step >= totalSteps) {
+          clearInterval(activeCrossfadeTimer);
+          activeCrossfadeTimer = null;
+        }
+      }, 50);
+    };
+    snapGrid.appendChild(b);
+  }
+}
+renderQuickSnaps();
+
+function updateChannelUI(ch) {
+  const s = state[ch], r = uiRefs[ch];
+  if (!s || !r) return;
+  s.lvl = clampOutputLevel(ch, s.lvl);
+  if (r.fader) { r.fader.value = s.lvl; r.faderTxt.textContent = fmtDb(s.lvl); }
+  if (r.pan) { r.pan.value = s.pan; r.panTxt.textContent = fmtPan(s.pan); }
+  if (ch <= 7) {
+    if (r.gain) { r.gain.value = s.gain; const db = Math.round(-20 + (s.gain / 127) * 80); r.gainTxt.textContent = (db >= 0 ? "+" : "") + db + " dB"; }
+    if (r.fx1) { r.fx1.value = s.sends.at(2); r.fx1Txt.textContent = Math.round((s.sends.at(2) / 127) * 100) + "%"; }
+    if (r.fx2) { r.fx2.value = s.sends.at(3); r.fx2Txt.textContent = Math.round((s.sends.at(3) / 127) * 100) + "%"; }
+    if (r.b48) r.b48.classList.toggle("active", s.p48);
+    if (r.bVis) { r.bVis.classList.toggle("active", s.vis); r.bVis.textContent = s.vis ? "ACTIVE" : "HIDDEN"; }
+    if (r.strip) r.strip.classList.toggle("is-hidden", !s.vis);
+    if (r.bSolo) r.bSolo.classList.toggle("active", s.solo);
+    if (r.bMute) r.bMute.classList.toggle("active", s.mute);
+  }
+  updateMasterAlerts();
+}
+
+function syncAllToMixer() {
+  for (let ch = 1; ch <= 12; ch++) {
+    const s = state[ch]; updateChannelUI(ch);
+    sendCC(ch, 7, s.lvl);
+    if (uiRefs[ch].pan) sendCC(ch, 10, s.pan);
+    if (ch <= 7) {
+      if (uiRefs[ch].gain) sendCC(ch, 8, s.gain);
+      sendCC(ch, 12, s.p48 ? 127 : 0); sendCC(ch, 13, s.vis ? 127 : 0); sendCC(ch, 6, s.solo ? 127 : 0); sendCC(ch, 5, s.mute ? 127 : 0);
+      sendCC(ch, 9, s.lc); sendCC(ch, 11, s.comp);
+      for (let i = 0; i < 4; i++) { sendCC(ch, i + 1, s.eq4.at(i)); sendCC(ch, i + 14, s.sends.at(i)); }
+    } else {
+      sendCC(ch, 8, s.lim);
+      for (let i = 0; i < 9; i++) sendCC(ch, i + 11, s.eq9.at(i));
+    }
+  }
+  sendOnlyFxToMixer();
+  fxMuteBtn.classList.toggle("active", fxState.fxMute); sendCC(16, 1, fxState.fxMute ? 127 : 0);
+}
+/* === BLOCK 8c ENDE === */
+
+
+
+
+
+/* === BLOCK 9 START: MIDI-IN & SZENEN-MANAGER === */
+function handleIncomingMidi(e) {
+  const b0 = e.data.at(0), status = b0 & 0xF0, ch = (b0 & 0x0F) + 1, d1 = e.data.at(1), d2 = e.data.at(2);
+  if (status === 0xB0) {
+    sendCC(ch, d1, d2);
+    if (ch >= 1 && ch <= 12) {
+      const s = state[ch];
+      if (d1 === 7) s.lvl = d2;
+      else if (d1 === 10) s.pan = d2;
+      else if (ch <= 7) {
+        if (d1 >= 1 && d1 <= 4) s.eq4[d1 - 1] = d2;
+        else if (d1 === 5) s.mute = d2 >= 64;
+        else if (d1 === 6) s.solo = d2 >= 64;
+        else if (d1 === 8) s.gain = d2;
+        else if (d1 === 9) s.lc = d2;
+        else if (d1 === 11) s.comp = d2;
+        else if (d1 === 12) s.p48 = d2 >= 64;
+        else if (d1 === 13) s.vis = d2 >= 64;
+        else if (d1 >= 14 && d1 <= 17) s.sends[d1 - 14] = d2;
+      } else {
+        if (d1 === 8) s.lim = d2;
+        else if (d1 >= 11 && d1 <= 19) s.eq9[d1 - 11] = d2;
+        else if (d1 === 20) s.delay = d2;
+      }
+      updateChannelUI(ch);
+    } else if (ch === 14 || ch === 15) {
+      const n = ch === 14 ? 1 : 2;
+      if (d1 === 1) {
+        fxState["fx" + n + "P1"] = d2;
+        document.getElementById("fx" + n + "P1").value = d2;
+        document.getElementById("fx" + n + "P1Txt").textContent = Math.round((d2 / 127) * 100) + "%";
+      } else if (d1 === 2) {
+        fxState["fx" + n + "P2"] = d2;
+        document.getElementById("fx" + n + "P2").value = d2;
+        document.getElementById("fx" + n + "P2Txt").textContent = Math.round((d2 / 127) * 100) + "%";
+      }
+    } else if (ch === 16 && d1 === 1) {
+      fxState.fxMute = d2 >= 64;
+      fxMuteBtn.classList.toggle("active", fxState.fxMute);
+    }
+  } else if (status === 0xC0) {
+    sendPC(ch, d1);
+    if (ch === 14 || ch === 15) {
+      const n = ch === 14 ? 1 : 2;
+      fxState["fx" + n + "Preset"] = Math.min(15, d1);
+      document.getElementById("fx" + n + "Sel").value = fxState["fx" + n + "Preset"];
+      updateFxLabels(n);
+    }
+  } else if (status === 0x90 && ch === 16 && d1 === 0 && d2 > 0) {
+    sendNote(16, 0, d2); tapBtn.classList.add("flash"); setTimeout(() => tapBtn.classList.remove("flash"), 120);
+  }
+}
+
+function getScenes() { try { return JSON.parse(localStorage.getItem("flow8_scenes") || "{}"); } catch (e) { return {}; } }
+function refreshSceneList(selectName) {
+  const sel = document.getElementById("sceneSelect"), scenes = getScenes(); sel.innerHTML = "";
+  const names = Object.keys(scenes);
+  if (!names.length) { sel.appendChild(makeEl("option", "", "— Keine Szene gespeichert —")); return; }
+  names.forEach(n => { const o = makeEl("option", "", n); o.value = n; if (n === selectName) o.selected = true; sel.appendChild(o); });
+}
+function buildSnapshotData() {
+  const labels = {};
+  for (let ch = 1; ch <= 12; ch++) labels[ch] = uiRefs[ch].scribble.textContent;
+  return { channels: JSON.parse(JSON.stringify(state)), fx: JSON.parse(JSON.stringify(fxState)), labels: labels };
+}
+
+document.getElementById("saveSceneBtn").onclick = () => { const name = prompt("Name für die neue Szene:"); if (!name || !name.trim()) return; const scenes = getScenes(); scenes[name.trim()] = buildSnapshotData(); localStorage.setItem("flow8_scenes", JSON.stringify(scenes)); refreshSceneList(name.trim()); };
+document.getElementById("overwriteSceneBtn").onclick = () => { const sel = document.getElementById("sceneSelect"), scenes = getScenes(); if (!scenes[sel.value]) return alert("Bitte zuerst eine Szene wählen."); scenes[sel.value] = buildSnapshotData(); localStorage.setItem("flow8_scenes", JSON.stringify(scenes)); alert("Szene '" + sel.value + "' aktualisiert."); };
+document.getElementById("loadSceneBtn").onclick = () => { const sel = document.getElementById("sceneSelect"), data = getScenes()[sel.value]; if (!data) return; for (let ch = 1; ch <= 12; ch++) { Object.assign(state[ch], data.channels[ch]); if (data.labels && data.labels[ch]) { uiRefs[ch].scribble.textContent = data.labels[ch]; localStorage.setItem("flow8_lbl_" + ch, data.labels[ch]); } } if (data.fx) Object.assign(fxState, data.fx); syncAllToMixer(); };
+document.getElementById("delSceneBtn").onclick = () => { const sel = document.getElementById("sceneSelect"), scenes = getScenes(); if (!scenes[sel.value]) return; if (confirm("Szene '" + sel.value + "' wirklich löschen?")) { delete scenes[sel.value]; localStorage.setItem("flow8_scenes", JSON.stringify(scenes)); refreshSceneList(); } };
+document.getElementById("syncAllBtn").onclick = syncAllToMixer;
+
+(function initTapBpmBlinker() {
+  const btn = document.getElementById("tapBtn");
+  const fxMute = document.getElementById("fxMuteBtn");
+  const inMute = document.getElementById("muteInputsBtn");
+  if (!btn) return;
+
+  let beatTimer = null;
+  let isBlinking = false;
+
+  function stopBeat() {
+    isBlinking = false;
+    clearInterval(beatTimer);
+    beatTimer = null;
+    btn.classList.remove("flash");
+    btn.style.boxShadow = "";
+  }
+
+  function startBeatFromLabel() {
+    const m = (btn.textContent || "").match(/(\d+)/);
+    const bpm = m ? parseInt(m[1], 10) : 120;
+    if (!bpm || bpm < 30 || bpm > 300) return;
+
+    isBlinking = true;
+    clearInterval(beatTimer);
+    const ms = Math.round(60000 / bpm);
+    const pulse = () => {
+      if (!isBlinking) return;
+      btn.classList.add("flash");
+      btn.style.boxShadow = "0 0 10px var(--orange)";
+      setTimeout(() => {
+        btn.classList.remove("flash");
+        btn.style.boxShadow = "";
+      }, 110);
+    };
+    pulse();
+    beatTimer = setInterval(pulse, ms);
+  }
+
+  // Startet erst bei echtem Klick auf TAP (nicht beim Seitenstart!)
+  btn.addEventListener("click", () => {
+    setTimeout(startBeatFromLabel, 10);
+  });
+
+  // Kurzer Klick auf FX MUTE oder MUTE INPUTS schaltet das Blinken wieder aus
+  if (fxMute) fxMute.addEventListener("click", stopBeat);
+  if (inMute) inMute.addEventListener("click", stopBeat);
+})();
+
+/* === BLOCK 9 ENDE === */
+
+
+
+
+
+/* === BLOCK 10a START: JSON-GESAMTBACKUP & WEB-MIDI === */
+document.getElementById("exportBtn").onclick = () => {
+  const labels = {};
+  for (let ch = 1; ch <= 12; ch++) {
+    const lbl = localStorage.getItem("flow8_lbl_" + ch);
+    if (lbl) labels[ch] = lbl;
+  }
+  const backupData = {
+    version: "4.5-full",
+    exportedAt: new Date().toISOString(),
+    scenes: getScenes(),
+    quickSnaps: JSON.parse(localStorage.getItem("flow8_quick_snaps") || "{}"),
+    fxPresets: getFxUserPresets(),
+    setlist: JSON.parse(localStorage.getItem("flow8_setlist") || "{}"),
+    activeSong: localStorage.getItem("flow8_active_song") || "",
+    labels: labels,
+    settings: {
+      theme: localStorage.getItem("flow8_ui_theme") || "dark",
+      layout: localStorage.getItem("flow8_ui_layout") || "studio",
+      safetyCap: localStorage.getItem("flow8_safety_cap") || "119"
+    }
+
+  };
+  const dateStr = new Date().toISOString().slice(0, 10);
+  const blob = new Blob(new Array(JSON.stringify(backupData, null, 2)), { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "FLOW8_Backup_" + dateStr + ".json";
+  a.click();
+};
+
+const importFile = document.getElementById("importFile");
+document.getElementById("importBtn").onclick = () => importFile.click();
+importFile.onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const imp = JSON.parse(ev.target.result);
+      if (imp.version && imp.scenes) {
+        localStorage.setItem("flow8_scenes", JSON.stringify(Object.assign(getScenes(), imp.scenes)));
+        if (imp.quickSnaps) {
+          const curSnaps = JSON.parse(localStorage.getItem("flow8_quick_snaps") || "{}");
+          localStorage.setItem("flow8_quick_snaps", JSON.stringify(Object.assign(curSnaps, imp.quickSnaps)));
+          if (typeof renderQuickSnaps === "function") renderQuickSnaps();
+        }
+        if (imp.fxPresets) {
+          localStorage.setItem("flow8_fx_presets", JSON.stringify(Object.assign(getFxUserPresets(), imp.fxPresets)));
+          refreshFxUserList();
+        }
+        if (imp.setlist && Object.keys(imp.setlist).length > 0) {
+          const curSetlist = JSON.parse(localStorage.getItem("flow8_setlist") || "{}");
+          localStorage.setItem("flow8_setlist", JSON.stringify(Object.assign(curSetlist, imp.setlist)));
+          if (imp.activeSong) localStorage.setItem("flow8_active_song", imp.activeSong);
+          const songSel = document.getElementById("lyrSongSel");
+          const view = document.getElementById("lyricsView");
+          if (songSel && view) {
+            const merged = JSON.parse(localStorage.getItem("flow8_setlist") || "{}");
+            const active = localStorage.getItem("flow8_active_song") || Object.keys(merged).at(0);
+            songSel.innerHTML = "";
+            Object.keys(merged).forEach(t => {
+              const o = makeEl("option", "", t);
+              o.value = t;
+              if (t === active) o.selected = true;
+              songSel.appendChild(o);
+            });
+            view.textContent = merged[active] || "";
+          }
+        }
+        if (imp.labels) {
+          for (let ch = 1; ch <= 12; ch++) {
+            if (imp.labels[ch]) {
+              localStorage.setItem("flow8_lbl_" + ch, imp.labels[ch]);
+              if (uiRefs[ch] && uiRefs[ch].scribble) uiRefs[ch].scribble.textContent = imp.labels[ch];
+            }
+          }
+        }
+        if (imp.settings) {
+          if (imp.settings.theme) applyTheme(imp.settings.theme);
+          if (imp.settings.layout) applyLayout(imp.settings.layout);
+          if (imp.settings.safetyCap) localStorage.setItem("flow8_safety_cap", imp.settings.safetyCap);
+        }
+        refreshSceneList();
+        alert("Gesamt-Backup (inkl. Quick-Snapshots, Szenen, FX & Setlist) importiert!");
+      } else {
+        localStorage.setItem("flow8_scenes", JSON.stringify(Object.assign(getScenes(), imp)));
+        refreshSceneList();
+        alert("Szenen-Backup erfolgreich importiert!");
+      }
+    } catch (err) {
+      alert("Fehlerhafte Backup-Datei.");
+    }
+    importFile.value = "";
+  };
+  reader.readAsText(file);
+};
+
+refreshSceneList();
+
+(function initMidiPorts() {
+  const selOut = document.getElementById("midiOut"), selIn = document.getElementById("midiIn");
+  const dotOut = document.getElementById("dotOut"), dotIn = document.getElementById("dotIn");
+  const inBox = selIn ? selIn.closest(".midi-box") : null;
+  const isHttp = window.location.protocol.startsWith("http");
+
+  function setBridgeFallback() {
+    selOut.innerHTML = "";
+    selIn.innerHTML = "";
+    selIn.appendChild(makeEl("option", "", "— Aus —"));
+    if (isHttp) {
+      selOut.appendChild(makeEl("option", "", "WLAN: FLOW 8"));
+      dotOut.classList.add("ok");
+      if (inBox) inBox.style.display = "none";
+    } else {
+      selOut.appendChild(makeEl("option", "", "— Kein MIDI —"));
+      dotOut.classList.remove("ok");
+      if (inBox) inBox.style.display = "";
+    }
+    dotIn.classList.remove("ok");
+  }
+
+  if (!navigator.requestMIDIAccess) {
+    setBridgeFallback();
+    return;
+  }
+
+  navigator.requestMIDIAccess().then(acc => {
+    let firstInit = true;
+    const bindIn = () => {
+      if (midiIn) midiIn.onmidimessage = null;
+      midiIn = acc.inputs.get(selIn.value) || null;
+      if (midiIn) { midiIn.onmidimessage = handleIncomingMidi; dotIn.classList.add("ok"); }
+      else { dotIn.classList.remove("ok"); }
+    };
+    const upd = () => {
+      const prevOut = firstInit ? "" : selOut.value;
+      const prevIn = firstInit ? "" : selIn.value;
+      firstInit = false;
+      selOut.innerHTML = "";
+      selIn.innerHTML = "";
+
+      if (isHttp) {
+        const bridgeOpt = makeEl("option", "", "WLAN: FLOW 8");
+        bridgeOpt.value = "bridge";
+        selOut.appendChild(bridgeOpt);
+      }
+
+      const outs = Array.from(acc.outputs.values());
+      outs.forEach(o => {
+        if (o.name.toLowerCase().includes("through")) return;
+        const opt = makeEl("option", "", o.name);
+        opt.value = o.id;
+        if (o.id === prevOut || (!isHttp && !prevOut && o.name.toLowerCase().includes("flow"))) {
+          opt.selected = true;
+        }
+        selOut.appendChild(opt);
+      });
+
+      if (isHttp && (!prevOut || prevOut === "bridge")) selOut.value = "bridge";
+      midiOut = (selOut.value && selOut.value !== "bridge") ? acc.outputs.get(selOut.value) : null;
+      dotOut.classList.toggle("ok", isHttp || !!midiOut);
+
+      selIn.appendChild(makeEl("option", "", "— Aus —"));
+      Array.from(acc.inputs.values()).forEach(i => {
+        if (i.name.toLowerCase().includes("through")) return;
+        const opt = makeEl("option", "", i.name);
+        opt.value = i.id;
+        if (i.id === prevIn) opt.selected = true;
+        selIn.appendChild(opt);
+      });
+      bindIn();
+    };
+    selOut.onchange = () => {
+      midiOut = (selOut.value && selOut.value !== "bridge") ? acc.outputs.get(selOut.value) : null;
+      dotOut.classList.toggle("ok", isHttp || !!midiOut);
+    };
+    selIn.onchange = bindIn;
+    acc.onstatechange = upd;
+    upd();
+  }).catch(() => setBridgeFallback());
+})();
+/* === BLOCK 10a ENDE === */
+
+
+
+
+
+
+
+
+
+/* === BLOCK 10c START: SAFETY-CAP, SIGNAL-LEDS, HW-SNAPS & USB-RTA === */
+(function initSafetyCapAndSignalLeds() {
+  const expBtn = document.getElementById("exportBtn");
+  if (expBtn && expBtn.parentElement) {
+    const capSteps = [
+      { val: "111", label: "🛡️ CAP: 0.0 dB" },
+      { val: "119", label: "🛡️ CAP: +3.0 dB" },
+      { val: "127", label: "🛡️ CAP: AUS (+10)" }
+    ];
+    const capBtn = makeEl("button", "pop-btn", "");
+    capBtn.style.color = "#22c55e";
+    capBtn.title = "Output-Schutzlimit für MAIN & MON 1/2 umschalten";
+    const syncCapLabel = () => {
+      const cur = localStorage.getItem("flow8_safety_cap") || "119";
+      const found = capSteps.find(x => x.val === cur) || capSteps[1];
+      capBtn.textContent = found.label;
+      capBtn.style.color = cur === "127" ? "var(--dim)" : "#22c55e";
+    };
+    capBtn.onclick = () => {
+      const cur = localStorage.getItem("flow8_safety_cap") || "119";
+      const nextIdx = (capSteps.findIndex(x => x.val === cur) + 1) % capSteps.length;
+      localStorage.setItem("flow8_safety_cap", capSteps[nextIdx].val);
+      syncCapLabel();
+      for (let ch = 8; ch <= 10; ch++) {
+        if (typeof updateChannelUI === "function") updateChannelUI(ch);
+      }
+    };
+    syncCapLabel();
+    expBtn.parentElement.appendChild(capBtn);
+  }
+
+  const leds = {};
+  for (let ch = 1; ch <= 12; ch++) {
+    const scrib = uiRefs[ch] && uiRefs[ch].scribble;
+    if (!scrib) continue;
+    scrib.style.position = "relative";
+    const led = makeEl("span", "", "");
+    led.style.cssText = "position:absolute; top:3px; right:3px; width:5px; height:5px; border-radius:50%; background:#334155; transition:background 0.08s, box-shadow 0.08s;";
+    scrib.appendChild(led);
+    leds[ch] = led;
+  }
+
+  window.pulseChannelLed = (ch, level = 80) => {
+    const led = leds[ch];
+    if (!led) return;
+    const isPeak = level >= 118;
+    led.style.background = isPeak ? "#ef4444" : "#22c55e";
+    led.style.boxShadow = isPeak ? "0 0 6px #ef4444" : "0 0 6px #22c55e";
+    clearTimeout(led._t);
+    led._t = setTimeout(() => {
+      led.style.background = "#334155";
+      led.style.boxShadow = "none";
+    }, 160);
+  };
+
+  for (let ch = 1; ch <= 12; ch++) {
+    const f = uiRefs[ch] && uiRefs[ch].fader;
+    if (f) f.addEventListener("input", () => window.pulseChannelLed(ch, parseInt(f.value, 10)));
+  }
+})();
+
+(function initHwSnapsAndUsbRta() {
+  const expBtn = document.getElementById("exportBtn");
+  if (!expBtn || !expBtn.parentElement) return;
+  const bar = expBtn.parentElement;
+
+  const hwSel = makeEl("select", "");
+  hwSel.style.cssText = "padding:3px 6px; font-size:10px; border-color:var(--amber); color:var(--amber);";
+  hwSel.title = "Interne Hardware-Snapshots (1–15) direkt im FLOW 8 laden (Kanal 16, PC 0–14)";
+  const defOpt = makeEl("option", "", "🎛️ HW-SNAP 1–15");
+  defOpt.value = "";
+  hwSel.appendChild(defOpt);
+  for (let i = 1; i <= 15; i++) {
+    const o = makeEl("option", "", "HW-Snapshot #" + i);
+    o.value = String(i - 1);
+    hwSel.appendChild(o);
+  }
+  hwSel.onchange = () => {
+    if (hwSel.value === "") return;
+    const pcVal = parseInt(hwSel.value, 10);
+    if (confirm("Internen FLOW 8 Hardware-Snapshot #" + (pcVal + 1) + " jetzt im Pult laden?")) {
+      sendPC(16, pcVal);
+    }
+    hwSel.value = "";
+  };
+  bar.appendChild(hwSel);
+
+  const rtaBtn = makeEl("button", "btn-accent", "📊 USB RTA");
+  rtaBtn.title = "Echtzeit-Frequenz-Analyzer (RTA) & Pegelanzeige über USB-Audio öffnen";
+  rtaBtn.onclick = async () => {
+    mTitle.textContent = "FLOW 8 — Echtzeit-Spektrum-Analyzer (RTA) & USB-Pegel";
+    mBody.innerHTML = "";
+
+    const info = makeEl("div", "", "Wähle im Browser-Dialog als Mikrofon/Eingang „FLOW 8“ (oder Standard-Audio), um Live-Spektrum & Pegel zu messen.");
+    info.style.cssText = "font-size:11px; color:var(--dim); margin-bottom:10px;";
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 560; canvas.height = 180;
+    canvas.style.cssText = "width:100%; height:180px; background:#090b0f; border:1px solid #333846; border-radius:6px; display:block;";
+
+    const meterWrap = makeEl("div", "");
+    meterWrap.style.cssText = "margin-top:8px; height:14px; background:#090b0f; border:1px solid #333846; border-radius:4px; overflow:hidden;";
+    const meterBar = makeEl("div", "");
+    meterBar.style.cssText = "height:100%; width:0%; background:linear-gradient(90deg, #22c55e 0%, #eab308 75%, #ef4444 95%); transition:width 0.05s;";
+    meterWrap.appendChild(meterBar);
+
+    mBody.append(info, canvas, meterWrap);
+    modal.classList.add("open");
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = audioCtx.createMediaStreamSource(stream);
+      const analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      src.connect(analyser);
+
+      const bufLen = analyser.frequencyBinCount;
+      const dataArr = new Uint8Array(bufLen);
+      const ctx = canvas.getContext("2d");
+      let active = true;
+
+      const origClose = document.getElementById("mClose").onclick;
+      document.getElementById("mClose").onclick = () => {
+        active = false;
+        stream.getTracks().forEach(t => t.stop());
+        audioCtx.close().catch(() => {});
+        if (origClose) origClose();
+      };
+
+      function drawRta() {
+        if (!active || !modal.classList.contains("open")) {
+          stream.getTracks().forEach(t => t.stop());
+          audioCtx.close().catch(() => {});
+          return;
+        }
+        requestAnimationFrame(drawRta);
+        analyser.getByteFrequencyData(dataArr);
+        ctx.fillStyle = "#090b0f";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const barW = (canvas.width / bufLen) * 1.6;
+        let x = 0, peak = 0;
+        for (let i = 0; i < bufLen; i++) {
+          const v = dataArr[i];
+          if (v > peak) peak = v;
+          const h = (v / 255) * canvas.height;
+          ctx.fillStyle = v > 210 ? "#ef4444" : (v > 150 ? "#ffb703" : "#38bdf8");
+          ctx.fillRect(x, canvas.height - h, barW - 1, h);
+          x += barW;
+        }
+        meterBar.style.width = Math.round((peak / 255) * 100) + "%";
+      }
+      drawRta();
+    } catch (err) {
+      info.textContent = "Audio-Zugriff nicht freigegeben oder kein USB-Audio-Eingang aktiv (" + err.message + ").";
+      info.style.color = "#fca5a5";
+    }
+  };
+  bar.appendChild(rtaBtn);
+})();
+/* === BLOCK 10c ENDE === */
+
+
+
+
+
+
+/* === BLOCK 11 START: SERVER-SYNC, TECH SPECS (FRZNFRGS), APP-ICON & ENDE === */
+(function initServerSync() {
+  if (!window.location.protocol.startsWith("http")) return;
+  const syncKeys = new Array("flow8_scenes", "flow8_setlist", "flow8_active_song", "flow8_fx_presets", "flow8_patchbay", "flow8_quick_snaps", "flow8_safety_cap");
+
+  function pullFromServer() {
+    fetch("/storage").then(r => r.json()).then(srv => {
+      if (srv && Object.keys(srv).length > 0) {
+        let changed = false;
+        syncKeys.forEach(k => {
+          if (srv[k] && localStorage.getItem(k) !== srv[k]) {
+            origSetItem(k, srv[k]);
+            changed = true;
+          }
+        });
+        if (changed) {
+          if (typeof refreshSceneList === "function") refreshSceneList();
+          if (typeof refreshFxUserList === "function") refreshFxUserList();
+          if (typeof renderQuickSnaps === "function") renderQuickSnaps();
+        }
+      }
+    }).catch(() => {});
+  }
+
+  const origSetItem = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function(k, v) {
+    origSetItem(k, v);
+    if (syncKeys.includes(k)) {
+      const payload = {};
+      syncKeys.forEach(key => { const val = localStorage.getItem(key); if (val) payload[key] = val; });
+      fetch("/storage", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+  };
+
+  pullFromServer();
+  setInterval(pullFromServer, 2000);
+})();
+
+(function initTechSpecsPopup() {
+  const btn = document.getElementById("brandTitleBtn");
+  const modal = document.getElementById("modal");
+  const mTitle = document.getElementById("mTitle");
+  const mBody = document.getElementById("mBody");
+  if (!btn || !modal || !mTitle || !mBody) return;
+
+  btn.onclick = () => {
+    const capVal = localStorage.getItem("flow8_safety_cap") || "119";
+    const capTxt = capVal === "111" ? "0.0 dB" : capVal === "119" ? "+3.0 dB" : "AUS (+10 dB)";
+    mTitle.textContent = "FLOW 8 PC CONSOLE — BY FRZNFRGS";
+    mBody.innerHTML = [
+      '<div style="display:grid; grid-template-columns:150px 1fr; gap:12px; align-items:center; font-size:12px; line-height:1.5; color:#e2e8f0;">',
+      '<div style="text-align:center;">',
+      '<img src="images/frznfrgs-logo.png" alt="FRZNFRGS Band" style="width:150px; height:150px; object-fit:cover; border-radius:10px; border:2px solid #38bdf8; box-shadow:0 0 14px rgba(56,189,248,0.45);">',
+ rgba(56,189,248,0.45);">',
+      '<div style="margin-top:5px; font-weight:800; color:#38bdf8; font-size:11px; letter-spacing:1px;">FRZNFRGS</div>',
+      '</div>',
+      '<div style="display:grid; gap:8px;">',
+      '<div style="background:rgba(255,255,255,0.04); padding:7px 10px; border-radius:6px; border-left:3px solid var(--orange);">',
+      '<strong style="color:var(--orange);">🎛️ AUDIO, MIDI &amp; SAFETY ENGINE</strong><br>',
+      'Behringer FLOW 8 (USB-MIDI PC-Modus, Ch 1–16) • 4x stufenlose FX-Regler (Ch 14/15) • Bus-Delay (0–500 ms, CC 20) • HW-Snapshots 1–15 (Ch 16) • Live USB-RTA • Safety-Cap (<strong>' + capTxt + '</strong>)</div>',
+      '<div style="background:rgba(255,255,255,0.04); padding:7px 10px; border-radius:6px; border-left:3px solid var(--cyan);">',
+      '<strong style="color:var(--cyan);">🌐 MULTI-CLIENT &amp; SNAPSHOTS</strong><br>',
+      'Cross-Platform Python MIDI-Bridge (Port 8000) • 8 benennbare Farb-Snapshots mit 1,5s Motorfader-Crossfade • Live-Mirror &amp; JSON-Backup</div>',
+      '<div style="background:rgba(255,255,255,0.04); padding:7px 10px; border-radius:6px; border-left:3px solid var(--amber);">',
+      '<strong style="color:var(--amber);">📜 STAGE-TOOLS &amp; OPTIK</strong><br>',
+      'BPM-Teleprompter mit Takt-LEDs, Overlay-Modus (F) &amp; blinkendem TAP-BPM • Live-Lock • 10 Themes • Created by FRZNFRGS (c)2027</div>',
+      '</div>',
+      '</div>'
+    ].join("");
+    modal.classList.add("open");
+  };
+})();
+
+(function buildFlow8AppIcon() {
+  const c = document.createElement("canvas");
+  c.width = 192;
+  c.height = 192;
+  const ctx = c.getContext("2d");
+
+  ctx.fillStyle = "#18191c";
+  ctx.beginPath();
+  ctx.roundRect(0, 0, 192, 192, 42);
+  ctx.fill();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.roundRect(14, 14, 164, 164, 32);
+  ctx.fill();
+
+  ctx.fillStyle = "#1e1f24";
+  ctx.beginPath();
+  ctx.roundRect(26, 26, 140, 140, 24);
+  ctx.fill();
+
+  ctx.fillStyle = "#ffb703";
+  ctx.beginPath();
+  ctx.moveTo(72, 138);
+  ctx.lineTo(72, 82);
+  ctx.quadraticCurveTo(72, 56, 98, 56);
+  ctx.lineTo(130, 56);
+  ctx.lineTo(130, 74);
+  ctx.lineTo(100, 74);
+  ctx.quadraticCurveTo(90, 74, 90, 84);
+  ctx.lineTo(90, 92);
+  ctx.lineTo(122, 92);
+  ctx.lineTo(122, 109);
+  ctx.lineTo(90, 109);
+  ctx.lineTo(90, 138);
+  ctx.closePath();
+  ctx.fill();
+
+  const link = document.createElement("link");
+  link.rel = "apple-touch-icon";
+  link.href = c.toDataURL("image/png");
+  document.head.appendChild(link);
+})();
+/* === BLOCK 11 ENDE === */
+</script>
+
+<svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
+  <defs>
+    <filter id="hand-drawn-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>
+
+</body>
+</html>
+
+</script>
+
+<svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
+  <defs>
+    <filter id="hand-drawn-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>
+
+</body>
+</html>
+
