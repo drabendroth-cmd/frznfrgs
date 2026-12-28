@@ -3,7 +3,7 @@
 </p>
 
 
-# BEHRINGER FLOW 8 PC & Multi-Browser Web-Console (by FRZNFRGS)
+# BEHRINGER FLOW8 PC & Multi-Browser Web-Console (by FRZNFRGS)
 
 **Im Gegensatz zur offiziellen Behringer FLOW 8 App (die ausschließlich für Smartphones und Tablets existiert) und reinen Web-MIDI-Lösungen (die nur in Chrome oder Edge funktionieren), läuft diese Konsole nativ auf jedem PC (Windows, Linux, macOS) und in jedem Browser (Firefox, Safari, Chrome, Edge)!**
 
