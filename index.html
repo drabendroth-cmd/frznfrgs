@@ -2631,24 +2631,23 @@ refreshSceneList();
   btn.onclick = () => {
     const capVal = localStorage.getItem("flow8_safety_cap") || "119";
     const capTxt = capVal === "111" ? "0.0 dB" : capVal === "119" ? "+3.0 dB" : "AUS (+10 dB)";
-    mTitle.textContent = "FLOW 8 PC CONSOLE — BY FRZNFRGS";
+    mTitle.textContent = "FLOW 8 PC & MULTI-BROWSER CONSOLE — BY FRZNFRGS";
     mBody.innerHTML = [
       '<div style="display:grid; grid-template-columns:150px 1fr; gap:12px; align-items:center; font-size:12px; line-height:1.5; color:#e2e8f0;">',
       '<div style="text-align:center;">',
       '<img src="images/frznfrgs-logo.png" alt="FRZNFRGS Band" style="width:150px; height:150px; object-fit:cover; border-radius:10px; border:2px solid #38bdf8; box-shadow:0 0 14px rgba(56,189,248,0.45);">',
- rgba(56,189,248,0.45);">',
       '<div style="margin-top:5px; font-weight:800; color:#38bdf8; font-size:11px; letter-spacing:1px;">FRZNFRGS</div>',
       '</div>',
       '<div style="display:grid; gap:8px;">',
+      '<div style="background:rgba(56,189,248,0.1); padding:7px 10px; border-radius:6px; border-left:3px solid var(--cyan);">',
+      '<strong style="color:var(--cyan);">💻 PC- &amp; MULTI-BROWSER-FREIHEIT</strong><br>',
+      'Im Gegensatz zur reinen Smartphone-App läuft diese Konsole auf <strong>jedem PC (Windows, Linux, macOS)</strong> und in <strong>jedem Browser (Firefox, Safari, Chrome, Edge)</strong> — inklusive WLAN-Sync für Tablets!</div>',
       '<div style="background:rgba(255,255,255,0.04); padding:7px 10px; border-radius:6px; border-left:3px solid var(--orange);">',
       '<strong style="color:var(--orange);">🎛️ AUDIO, MIDI &amp; SAFETY ENGINE</strong><br>',
       'Behringer FLOW 8 (USB-MIDI PC-Modus, Ch 1–16) • 4x stufenlose FX-Regler (Ch 14/15) • Bus-Delay (0–500 ms, CC 20) • HW-Snapshots 1–15 (Ch 16) • Live USB-RTA • Safety-Cap (<strong>' + capTxt + '</strong>)</div>',
-      '<div style="background:rgba(255,255,255,0.04); padding:7px 10px; border-radius:6px; border-left:3px solid var(--cyan);">',
-      '<strong style="color:var(--cyan);">🌐 MULTI-CLIENT &amp; SNAPSHOTS</strong><br>',
-      'Cross-Platform Python MIDI-Bridge (Port 8000) • 8 benennbare Farb-Snapshots mit 1,5s Motorfader-Crossfade • Live-Mirror &amp; JSON-Backup</div>',
       '<div style="background:rgba(255,255,255,0.04); padding:7px 10px; border-radius:6px; border-left:3px solid var(--amber);">',
       '<strong style="color:var(--amber);">📜 STAGE-TOOLS &amp; OPTIK</strong><br>',
-      'BPM-Teleprompter mit Takt-LEDs, Overlay-Modus (F) &amp; blinkendem TAP-BPM • Live-Lock • 10 Themes • Created by FRZNFRGS (c)2027</div>',
+      '8 Farb-Snapshots mit 1,5s Motorfader-Crossfade • BPM-Teleprompter mit Takt-LEDs &amp; Overlay (F) • Live-Lock • 10 Themes • Concept by FRZNFRGS (c)2027 • Co-engineered with AI</div>',
       '</div>',
       '</div>'
     ].join("");
@@ -2714,17 +2713,4 @@ refreshSceneList();
 </body>
 </html>
 
-</script>
-
-<svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
-  <defs>
-    <filter id="hand-drawn-filter">
-      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" result="noise" />
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-  </defs>
-</svg>
-
-</body>
-</html>
 
